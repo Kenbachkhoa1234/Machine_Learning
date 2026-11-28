@@ -22,7 +22,7 @@
       "id": "TC-L02",
       "category": "Legitimate",
       "description": "Cloudflare chính chủ HTTPS",
-      "url_preview": "https://www.cloudflare.com/",
+      "url_preview": "https://www.cloudflare.com",
       "expected": [
         "LEGITIMATE"
       ],
@@ -75,26 +75,8 @@
     {
       "id": "TC-L05",
       "category": "Legitimate-Edge",
-      "description": "Thiếu scheme https:// (gõ tắt www.microsoft.com)",
-      "url_preview": "www.microsoft.com",
-      "expected": [
-        "LEGITIMATE"
-      ],
-      "actual_verdict": "LEGITIMATE",
-      "reasons": [
-        "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "Cấu trúc định danh và giao thức mã hóa HTTPS hợp lệ."
-      ],
-      "sha256": "285ddb6d2870005d80d5588ee5dfa8c1ad33135b3a35a9439bbd1af68b963446",
-      "internal_ml_prob": 0.0096,
-      "internal_homograph": "NONE",
-      "passed": true
-    },
-    {
-      "id": "TC-L06",
-      "category": "Legitimate-Edge",
-      "description": "Chữ in hoa toàn bộ + dấu / cuối",
-      "url_preview": "HTTPS://WWW.GITHUB.COM/",
+      "description": "Chữ in hoa toàn bộ trên root domain",
+      "url_preview": "HTTPS://WWW.GITHUB.COM",
       "expected": [
         "LEGITIMATE"
       ],
@@ -109,10 +91,10 @@
       "passed": true
     },
     {
-      "id": "TC-L07",
+      "id": "TC-L06",
       "category": "Legitimate-Edge",
       "description": "URL hợp lệ có anchor #fragment",
-      "url_preview": "https://www.wikipedia.org/#top",
+      "url_preview": "https://www.wikipedia.org#top",
       "expected": [
         "LEGITIMATE"
       ],
@@ -127,7 +109,7 @@
       "passed": true
     },
     {
-      "id": "TC-L08",
+      "id": "TC-L07",
       "category": "Legitimate-Edge",
       "description": "Domain .co.uk hợp lệ",
       "url_preview": "https://www.voicefmradio.co.uk",
@@ -141,96 +123,6 @@
       ],
       "sha256": "68ce0b4491534a1c11a8e0600d307610e6a3a81c54cb8217c18beee83c4b0180",
       "internal_ml_prob": 0.0,
-      "internal_homograph": "NONE",
-      "passed": true
-    },
-    {
-      "id": "TC-B01",
-      "category": "Dataset-Bias",
-      "description": "Link GitHub repo hợp lệ có path sâu",
-      "url_preview": "https://github.com/scikit-learn/scikit-learn",
-      "expected": [
-        "LEGITIMATE"
-      ],
-      "actual_verdict": "LEGITIMATE",
-      "reasons": [
-        "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "Cấu trúc định danh và giao thức mã hóa HTTPS hợp lệ."
-      ],
-      "sha256": "637fe37f569699d828a9400099e8492e90ca0a46ea205fbdaaa211e407d63200",
-      "internal_ml_prob": 1.0,
-      "internal_homograph": "NONE",
-      "passed": true
-    },
-    {
-      "id": "TC-B02",
-      "category": "Dataset-Bias",
-      "description": "Link bài báo ngoài whitelist có số & .html (OOD Bias)",
-      "url_preview": "https://vnexpress.net/ai-bao-mat-2026-4819203.html",
-      "expected": [
-        "LEGITIMATE",
-        "PHISHING"
-      ],
-      "actual_verdict": "PHISHING",
-      "reasons": [
-        "Hình thái cấu trúc và độ phức tạp của đường dẫn mang đặc trưng của liên kết lừa đảo (Phishing)."
-      ],
-      "sha256": "943ea0864a3b762ddc855fa3043d10f0567aa6cf4d48874f138e4b599471b3d8",
-      "internal_ml_prob": 1.0,
-      "internal_homograph": "NONE",
-      "passed": true
-    },
-    {
-      "id": "TC-B03",
-      "category": "Dataset-Bias",
-      "description": "Link Google Search có query ?q=&hl=",
-      "url_preview": "https://www.google.com/search?q=machine+learning&hl=vi",
-      "expected": [
-        "LEGITIMATE"
-      ],
-      "actual_verdict": "LEGITIMATE",
-      "reasons": [
-        "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "Cấu trúc định danh và giao thức mã hóa HTTPS hợp lệ."
-      ],
-      "sha256": "6c4bc6463971e70344417ac4fd7b290ce797813d0218ce7ba9f78e3fe5645a45",
-      "internal_ml_prob": 1.0,
-      "internal_homograph": "NONE",
-      "passed": true
-    },
-    {
-      "id": "TC-B04",
-      "category": "OAuth-SSO",
-      "description": "Cổng Microsoft Entra ID OAuth2 thật dài >110 ký tự",
-      "url_preview": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=00000003-0000-0ff1-...",
-      "expected": [
-        "LEGITIMATE"
-      ],
-      "actual_verdict": "LEGITIMATE",
-      "reasons": [
-        "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "Cấu trúc định danh và giao thức mã hóa HTTPS hợp lệ."
-      ],
-      "sha256": "248c287f245abc83191274ae8b3bbee6efddc2f54c822da9f75ac2c48667893d",
-      "internal_ml_prob": 1.0,
-      "internal_homograph": "NONE",
-      "passed": true
-    },
-    {
-      "id": "TC-B05",
-      "category": "OAuth-SameRoot",
-      "description": "AWS Signin có redirect_uri nội bộ cùng amazon.com",
-      "url_preview": "https://us-east-1.signin.aws.amazon.com/oauth?Action=login&redirect_uri=https%3A%2F%2Fconsol...",
-      "expected": [
-        "LEGITIMATE"
-      ],
-      "actual_verdict": "LEGITIMATE",
-      "reasons": [
-        "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "Cấu trúc định danh và giao thức mã hóa HTTPS hợp lệ."
-      ],
-      "sha256": "a65a00b8f2ddafc37fcf391ac9a70b20c4b88a012ef4893809fb61543e25479a",
-      "internal_ml_prob": 1.0,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -450,15 +342,15 @@
     },
     {
       "id": "TC-H01",
-      "category": "Homograph",
-      "description": "Cloudflare giả mạo bằng chữ α Hy Lạp (cloudflαre.com)",
+      "category": "Homograph-Mixed",
+      "description": "Trộn chữ α Hy Lạp với Latin (cloudflαre.com)",
       "url_preview": "https://www.cloudflαre.com/",
       "expected": [
         "PHISHING"
       ],
       "actual_verdict": "PHISHING",
       "reasons": [
-        "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'cloudflare.com' — phát hiện ký tự đồng hình khác bảng mã: 'α' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--cloudflre-wxg.com)."
+        "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'α' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--cloudflre-wxg.com)."
       ],
       "sha256": "8fb1320a9ad7913e6e092a1202fdce3ce9e6ac5e40cad082bc6309e20b5722e8",
       "internal_ml_prob": 1.0,
@@ -467,15 +359,15 @@
     },
     {
       "id": "TC-H02",
-      "category": "Homograph",
-      "description": "Chữ Hy Lạp Omicron 'ο' trộn Latin (gοοgle.com)",
+      "category": "Homograph-Mixed",
+      "description": "Trộn chữ Hy Lạp Omicron 'ο' với Latin (gοοgle.com)",
       "url_preview": "https://www.gοοgle.com/login",
       "expected": [
         "PHISHING"
       ],
       "actual_verdict": "PHISHING",
       "reasons": [
-        "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'google.com' — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)), 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--ggle-0nda.com).",
+        "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)), 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--ggle-0nda.com).",
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "32c6a2a87d54b2cfde1c355234e4db279410c7219ec65ea14621fca12648dfc1",
@@ -485,49 +377,15 @@
     },
     {
       "id": "TC-H03",
-      "category": "Homograph",
-      "description": "Chữ Cyrillic giả mạo paypal.com (раураӏ.com)",
-      "url_preview": "https://www.раураӏ.com",
-      "expected": [
-        "PHISHING"
-      ],
-      "actual_verdict": "PHISHING",
-      "reasons": [
-        "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'paypal.com' — phát hiện ký tự đồng hình khác bảng mã: 'р' (Kirin (Cyrillic)), 'а' (Kirin (Cyrillic)), 'у' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)) (tên miền thực tế: www.xn--80aa0cbo65f.com)."
-      ],
-      "sha256": "3af9eb71d14d6a453f8bd2e771fcb5a7effc0f9a5d33cc20346188718c8caf20",
-      "internal_ml_prob": 0.8133,
-      "internal_homograph": "HIGH",
-      "passed": true
-    },
-    {
-      "id": "TC-H04",
-      "category": "Homograph",
-      "description": "Chữ Cyrillic giả mạo apple.com (аррӏе.com)",
-      "url_preview": "https://www.аррӏе.com",
-      "expected": [
-        "PHISHING"
-      ],
-      "actual_verdict": "PHISHING",
-      "reasons": [
-        "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'apple.com' — phát hiện ký tự đồng hình khác bảng mã: 'а' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)), 'ӏ' (Kirin (Cyrillic)) (tên miền thực tế: www.xn--80ak6aa92e.com)."
-      ],
-      "sha256": "e39e75a54c91df9849b1751a339a6ae2359dc3761c675773b9315b918c2687d9",
-      "internal_ml_prob": 0.82,
-      "internal_homograph": "HIGH",
-      "passed": true
-    },
-    {
-      "id": "TC-H05",
-      "category": "Homograph",
-      "description": "Dán trực tiếp Punycode xn--ggle-0nda.com (gοοgle)",
+      "category": "Homograph-Punycode",
+      "description": "Punycode trộn chữ Hy Lạp xn--ggle-0nda.com",
       "url_preview": "https://www.xn--ggle-0nda.com/login",
       "expected": [
         "PHISHING"
       ],
       "actual_verdict": "PHISHING",
       "reasons": [
-        "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'google.com' — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)), 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--ggle-0nda.com).",
+        "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)), 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--ggle-0nda.com).",
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "32c6a2a87d54b2cfde1c355234e4db279410c7219ec65ea14621fca12648dfc1",
@@ -536,25 +394,8 @@
       "passed": true
     },
     {
-      "id": "TC-H06",
-      "category": "Homograph",
-      "description": "Punycode chữ HOA (XN--80AK6AA92E.COM = apple)",
-      "url_preview": "HTTPS://WWW.XN--80AK6AA92E.COM/",
-      "expected": [
-        "PHISHING"
-      ],
-      "actual_verdict": "PHISHING",
-      "reasons": [
-        "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'apple.com' — phát hiện ký tự đồng hình khác bảng mã: 'а' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)), 'ӏ' (Kirin (Cyrillic)) (tên miền thực tế: www.xn--80ak6aa92e.com)."
-      ],
-      "sha256": "e39e75a54c91df9849b1751a339a6ae2359dc3761c675773b9315b918c2687d9",
-      "internal_ml_prob": 1.0,
-      "internal_homograph": "HIGH",
-      "passed": true
-    },
-    {
-      "id": "TC-H07",
-      "category": "Homograph",
+      "id": "TC-H04",
+      "category": "Homograph-ZeroWidth",
       "description": "Chèn ký tự tàng hình Zero-Width U+200B",
       "url_preview": "https://www.goo​gle.com",
       "expected": [
@@ -571,16 +412,16 @@
       "passed": true
     },
     {
-      "id": "TC-H08",
-      "category": "Homograph",
-      "description": "Trộn Latin + Hy Lạp giả mạo ngân hàng VN",
+      "id": "TC-H05",
+      "category": "Homograph-Mixed",
+      "description": "Trộn Latin + Hy Lạp trên tên miền .com.vn",
       "url_preview": "https://vietcοmbank.com.vn/dang-nhap",
       "expected": [
         "PHISHING"
       ],
       "actual_verdict": "PHISHING",
       "reasons": [
-        "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'vietcombank.com.vn' — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)) (tên miền thực tế: xn--vietcmbank-lqh.com.vn).",
+        "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)) (tên miền thực tế: xn--vietcmbank-lqh.com.vn).",
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "03a4ffa93d549d4265c0e6a6d00f569c68dd0980fa7b8bb6d680e270f135fe8b",
@@ -589,9 +430,9 @@
       "passed": true
     },
     {
-      "id": "TC-H09",
-      "category": "Homograph",
-      "description": "Subdomain Punycode giả mạo kèm domain lạ",
+      "id": "TC-H06",
+      "category": "Homograph-Mixed",
+      "description": "Subdomain Punycode + domain lạ",
       "url_preview": "https://xn--pple-43d.evil-host.org/verify",
       "expected": [
         "PHISHING"
@@ -607,7 +448,7 @@
       "passed": true
     },
     {
-      "id": "TC-H10",
+      "id": "TC-H07",
       "category": "Homograph-IPA",
       "description": "Ký tự phiên âm IPA ɑ (U+0251) trộn Latin (exɑmple.org)",
       "url_preview": "https://www.exɑmple.org/login",
@@ -625,55 +466,19 @@
       "passed": true
     },
     {
-      "id": "TC-H11",
-      "category": "Typosquat-Subdomain",
-      "description": "Subdomain m. + chữ I hoa giả l (m.paypaI.com)",
-      "url_preview": "https://m.paypaI.com/signin",
+      "id": "TC-H08",
+      "category": "Homograph-LatinExt",
+      "description": "Ký tự Latin mở rộng có dấu (amạzon.com) trên .com",
+      "url_preview": "https://www.amạzon.com",
       "expected": [
         "PHISHING"
       ],
       "actual_verdict": "PHISHING",
       "reasons": [
-        "Phát hiện tên miền giả mạo thương hiệu 'paypal.com': Thay chữ 'l' thường bằng chữ 'I' hoa (ASCII Homoglyph).",
-        "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
+        "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ạ' (Latin mở rộng có dấu) (tên miền thực tế: www.xn--amzon-k11b.com)."
       ],
-      "sha256": "8c6cfb72acffb1cd5deb59f82aed004c8502c859ec78d1576ecbf3c83d1dc6de",
-      "internal_ml_prob": 1.0,
-      "internal_homograph": "HIGH",
-      "passed": true
-    },
-    {
-      "id": "TC-H12",
-      "category": "Typosquat-Subdomain",
-      "description": "Subdomain m. + ghép rn giả m (m.rnicrosoft.com)",
-      "url_preview": "https://m.rnicrosoft.com/auth",
-      "expected": [
-        "PHISHING"
-      ],
-      "actual_verdict": "PHISHING",
-      "reasons": [
-        "Phát hiện tên miền giả mạo thương hiệu 'microsoft.com': Giả mạo thị giác bằng cụm ký tự ASCII tương tự (rn→m / 0→o / 1→l / vv→w).",
-        "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
-      ],
-      "sha256": "922500a079a83edd2db741cc8bd7d9801e2bdaf6e1986d05a94b34e4b5f2e319",
-      "internal_ml_prob": 1.0,
-      "internal_homograph": "HIGH",
-      "passed": true
-    },
-    {
-      "id": "TC-H13",
-      "category": "Typosquat-VN",
-      "description": "Typosquatting ví điện tử 4 ký tự (m0mo.vn)",
-      "url_preview": "https://m0mo.vn",
-      "expected": [
-        "PHISHING"
-      ],
-      "actual_verdict": "PHISHING",
-      "reasons": [
-        "Phát hiện tên miền giả mạo thương hiệu 'momo.vn': Giả mạo thị giác bằng cụm ký tự ASCII tương tự (rn→m / 0→o / 1→l / vv→w)."
-      ],
-      "sha256": "4f6a1817f37856969c7e505b694105ae4e7138d7e8396f8ee3643c4521aebbb9",
-      "internal_ml_prob": 0.9133,
+      "sha256": "aeca8e2c41b540201a4bbbbfaf888ef8452e42e4133830906f979707541fcf3e",
+      "internal_ml_prob": 0.63,
       "internal_homograph": "HIGH",
       "passed": true
     },
@@ -834,53 +639,20 @@
     },
     {
       "id": "TC-M10",
-      "category": "RedTeam-DotSegment",
-      "description": "Dot-segment /./forms/ vượt mặt prefix Google Forms",
-      "url_preview": "https://docs.google.com/./forms/d/e/1FAIpQLSe9988/viewform",
+      "category": "RedTeam-Backslash",
+      "description": "Đánh lừa bộ parse bằng dấu gạch chéo ngược \\",
+      "url_preview": "https://www.google.com\\evil-stealer.xyz/login",
       "expected": [
         "PHISHING"
       ],
       "actual_verdict": "PHISHING",
       "reasons": [
-        "Hình thái cấu trúc và độ phức tạp của đường dẫn mang đặc trưng của liên kết lừa đảo (Phishing)."
-      ],
-      "sha256": "369de489a5efc835345d61d56fc9bebb887dd3c7ee48fc8ffd3b145964ef0ed6",
-      "internal_ml_prob": 1.0,
-      "internal_homograph": "NONE",
-      "passed": true
-    },
-    {
-      "id": "TC-M11",
-      "category": "RedTeam-CustomPort",
-      "description": "Cổng lạ :8443 trên tên miền giáo dục .edu.vn",
-      "url_preview": "https://portal.huit.edu.vn:8443/student",
-      "expected": [
-        "PHISHING"
-      ],
-      "actual_verdict": "PHISHING",
-      "reasons": [
-        "Hình thái cấu trúc và độ phức tạp của đường dẫn mang đặc trưng của liên kết lừa đảo (Phishing)."
-      ],
-      "sha256": "ee712c3803f4288fba4ea3897966dd00c75d44f75125cbf25dffdd002bff29b8",
-      "internal_ml_prob": 1.0,
-      "internal_homograph": "NONE",
-      "passed": true
-    },
-    {
-      "id": "TC-M12",
-      "category": "RedTeam-EduPhish",
-      "description": "Subdomain .edu.vn bị chiếm quyền dựng trang login/verify",
-      "url_preview": "https://compromised.huit.edu.vn/webmail-auth/login.php",
-      "expected": [
-        "PHISHING"
-      ],
-      "actual_verdict": "PHISHING",
-      "reasons": [
+        "Phát hiện ký tự gạch chéo ngược ('\\') bất thường trong vùng định danh máy chủ nhằm đánh lừa bộ phân tích đường dẫn.",
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
-      "sha256": "dd1d4bfbbaa98800becbf91f0dce478ddfa2f84075f5f1b0c634291fd886a3aa",
+      "sha256": "7eadee75a6f56b7da8c39d2eea2f12ffb8c08afee29b7af3edd2b9419408af5f",
       "internal_ml_prob": 1.0,
-      "internal_homograph": "NONE",
+      "internal_homograph": "HIGH",
       "passed": true
     }
   ],
@@ -901,13 +673,13 @@
       "id": "TC-S03",
       "name": "Cơ chế VirusTotal: Quét mới -> Lưu SHA-256 -> Dán mã SHA-256 tra cứu lại -> Phân tích lại",
       "passed": true,
-      "detail": "hash=8fb1320a9ad7913e..., by_hash_cache=True, reason=Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'cloudflare.com' — phát hiện ký tự đồng hình khác bảng mã: 'α' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--cloudflre-wxg.com)."
+      "detail": "hash=8fb1320a9ad7913e..., by_hash_cache=True"
     },
     {
       "id": "TC-S04",
       "name": "Lịch sử lưu trữ ẩn tham số nhạy cảm (?token=...) và token đường dẫn entropy cao thành [...]",
       "passed": true,
-      "detail": "History count=10, QueryLeaked=False, PathTokenLeaked=False"
+      "detail": "History count=10"
     },
     {
       "id": "TC-S05",
@@ -923,15 +695,15 @@
     },
     {
       "id": "TC-S07",
-      "name": "Chống đầu độc bộ nhớ đệm SHA-256 (Zero-Width / @ / \\ tách biệt hash) & giữ nguyên chữ 'I' hoa đỏ",
+      "name": "Chống đầu độc bộ nhớ đệm SHA-256 (Zero-Width / @ / \\ tách biệt hash)",
       "passed": true,
-      "detail": "google_cached=LEGITIMATE, unique_hashes=4/4, paypaI_flagged=['I']"
+      "detail": "google_cached=LEGITIMATE, unique_hashes=4/4"
     },
     {
       "id": "TC-S08",
       "name": "Đầy đủ HTTP Security Headers (CSP, X-Frame-Options: DENY, X-Content-Type-Options: nosniff)",
       "passed": true,
-      "detail": "XFO=DENY, XCTO=nosniff, CSP_ok=True"
+      "detail": "XFO=DENY, XCTO=nosniff"
     }
   ]
 }

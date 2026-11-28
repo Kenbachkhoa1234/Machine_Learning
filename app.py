@@ -27,7 +27,7 @@ STATIC_DIR = BASE_DIR / "static"
 MODEL_PATH = BASE_DIR / "phishing_url_model.pkl"
 CACHE_DB_PATH = BASE_DIR / "threat_cache.db"
 
-DEFAULT_THRESHOLD = 0.50
+DEFAULT_THRESHOLD = 0.70
 
 SCRIPT_LABEL_VI = {
     "GREEK": "Hy Lạp (Greek)",

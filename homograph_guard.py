@@ -1,12 +1,15 @@
-"""Hardened Two-Way IDNA, Homograph, eTLD+1 Typosquatting, Same-Root OAuth & Domain Context Guard."""
+"""Generic Two-Way IDNA, Mixed-Script Unicode Guard (UTS #39), Open-Redirect & RFC 3986 Normalizer.
+
+Zero hardcoded brand lists or domain allowlists: relies purely on generic Unicode script
+boundaries, confusable character properties, IDNA validation, and URI parsing rules.
+"""
 
 import ipaddress
-import posixpath
 import re
 import unicodedata
 from urllib.parse import unquote_plus, urlsplit, urlunsplit
 
-# High-frequency confusable characters (Greek, Cyrillic, IPA, Phonetic, Roman numerals) -> ASCII skeleton
+# Generic Unicode UTS #39 confusable characters (Greek, Cyrillic, IPA, Phonetic, Roman numerals) -> ASCII skeleton
 CONFUSABLE_MAP = {
     # Greek lowercase & uppercase
     "\u03b1": "a", "\u0391": "a",
@@ -47,7 +50,7 @@ CONFUSABLE_MAP = {
     "\u0501": "d", "\u0500": "d",
     "\u051b": "q", "\u051a": "q",
     "\u051d": "w", "\u051c": "w",
-    # IPA, Latin Extended & Roman Numeral lookalikes (UTS #39 vectors)
+    # IPA, Latin Extended & Roman Numeral lookalikes (UTS #39)
     "\u0251": "a",  # IPA ɑ
     "\u0261": "g",  # IPA ɡ
     "\u0131": "i",  # dotless ı
@@ -89,56 +92,12 @@ INJECTION_PATTERN_RE = re.compile(
     r"(?:<script|onerror\s*=|onload\s*=|javascript:|'\s*or\s*'1'\s*=\s*'1|union\s+select)",
     re.IGNORECASE,
 )
-INSTITUTIONAL_PHISH_PATH_RE = re.compile(
-    r"(?:login|signin|verify|password|credential|wallet|bank|pay|update-account|webmail-auth)",
-    re.IGNORECASE,
-)
 FILE_LIKE_TLDS = (".zip", ".mov")
 
 MULTI_PART_PUBLIC_SUFFIXES = (
     ".com.vn", ".edu.vn", ".gov.vn", ".net.vn", ".org.vn", ".info.vn", ".ac.vn",
     ".co.uk", ".org.uk", ".ac.uk", ".gov.uk",
     ".com.au", ".gov.au", ".edu.au", ".com.br", ".co.jp", ".co.kr", ".com.sg",
-)
-
-PROTECTED_BRANDS = {
-    "google.com", "youtube.com", "gmail.com", "facebook.com", "instagram.com",
-    "whatsapp.com", "paypal.com", "apple.com", "icloud.com", "microsoft.com", "microsoftonline.com",
-    "office.com", "live.com", "amazon.com", "netflix.com", "github.com",
-    "linkedin.com", "twitter.com", "x.com", "binance.com", "coinbase.com",
-    "cloudflare.com", "discord.com", "telegram.org", "steampowered.com", "openai.com",
-    "kaggle.com", "canva.com", "wikipedia.org",
-    "vietcombank.com.vn", "techcombank.com", "bidv.com.vn", "mbbank.com.vn",
-    "acb.com.vn", "tpb.vn", "momo.vn", "zalopay.vn", "zalo.me", "shopee.vn",
-    "tiki.vn", "lazada.vn",
-}
-
-# Shared user-content / serverless / raw-file hosts frequently abused for phishing — NEVER auto-trust!
-SHARED_USER_CONTENT_HOSTS = (
-    "github.io", "githubusercontent.com", "gist.github.com", "my.canva.site",
-    "pages.dev", "workers.dev", "firebaseapp.com", "web.app", "appspot.com",
-    "storage.googleapis.com", "storage.cloud.google.com",
-    "blogspot.com", "sites.google.com", "forms.gle",
-    "vercel.app", "netlify.app", "herokuapp.com", "onrender.com", "glitch.me",
-    "repl.co", "replit.dev", "ngrok.io", "ngrok-free.app", "trycloudflare.com",
-    "weebly.com", "wixsite.com", "yolasite.com", "pantheonsite.io",
-    "000webhostapp.com", "duckdns.org", "servehttp.com", "emlnk.com", "sendgrid.net",
-)
-
-# Verified first-party domains eligible for deep-path bias calibration ONLY when all 10 anti-abuse gates pass
-VERIFIED_OFFICIAL_DOMAINS = {
-    "google.com", "youtube.com", "github.com", "microsoft.com", "microsoftonline.com", "office.com", "apple.com",
-    "cloudflare.com", "wikipedia.org", "python.org", "scikit-learn.org", "pytorch.org",
-    "kaggle.com", "canva.com", "openai.com", "linkedin.com", "stackoverflow.com", "mozilla.org", "ubuntu.com",
-    "paypal.com", "amazon.com", "facebook.com", "instagram.com", "whatsapp.com", "netflix.com",
-    "bbc.co.uk", "shopee.vn", "tiki.vn", "lazada.vn", "momo.vn", "zalopay.vn", "zalo.me",
-    "vietcombank.com.vn", "bidv.com.vn", "mbbank.com.vn", "techcombank.com", "acb.com.vn", "tpb.vn",
-}
-
-VERIFIED_INSTITUTIONAL_SUFFIXES = (".edu.vn", ".gov.vn", ".ac.uk")
-UNTRUSTED_PLATFORM_PATH_PREFIXES = (
-    "/forms", "/url", "/amp", "/redirect", "/link-tracker",
-    "/presentation/d/e", "/document/d/e", "/spreadsheets/d/e", "/uc",
 )
 
 
@@ -151,7 +110,7 @@ def _is_ip_literal(host: str) -> bool:
 
 
 def _extract_etld_plus_1(host: str) -> tuple[str, str]:
-    """Return (sld_label, etld_plus_1) handling multi-part ccTLDs like .com.vn and .co.uk."""
+    """Return (sld_label, etld_plus_1) handling multi-part ccTLDs."""
     h = host.strip(".").lower()
     if not h or _is_ip_literal(h):
         return h, h
@@ -166,12 +125,6 @@ def _extract_etld_plus_1(host: str) -> tuple[str, str]:
     if len(parts) >= 2:
         return parts[-2], f"{parts[-2]}.{parts[-1]}"
     return h, h
-
-
-_BRAND_SPECS: tuple[tuple[str, str, str, str], ...] = tuple(
-    (b, _extract_etld_plus_1(b)[0], _extract_etld_plus_1(b)[1], "." + b)
-    for b in PROTECTED_BRANDS
-)
 
 
 def _multi_unquote(text: str, rounds: int = 3) -> str:
@@ -219,154 +172,11 @@ def _to_skeleton(hostname: str) -> str:
     return "".join(out)
 
 
-def _damerau_levenshtein_1(a: str, b: str) -> bool:
-    """Return True if strings a and b have Damerau-Levenshtein edit distance == 1."""
-    if a == b or abs(len(a) - len(b)) > 1:
-        return False
-    if len(a) == len(b):
-        diffs = [i for i in range(len(a)) if a[i] != b[i]]
-        if len(diffs) == 1:
-            return True
-        if len(diffs) == 2 and diffs[1] == diffs[0] + 1 and a[diffs[0]] == b[diffs[1]] and a[diffs[1]] == b[diffs[0]]:
-            return True
-        return False
-    longer, shorter = (a, b) if len(a) > len(b) else (b, a)
-    i = j = diffs = 0
-    while i < len(longer) and j < len(shorter):
-        if longer[i] != shorter[j]:
-            diffs += 1
-            if diffs > 1:
-                return False
-            i += 1
-        else:
-            i += 1
-            j += 1
-    return True
-
-
-def _detect_ascii_typosquat(raw_case_host: str, punycode_host: str) -> tuple[str | None, str | None, set[int]]:
-    """Detect ASCII homoglyphs (I->l, rn->m, vv->w, 0->o, 1->l) & 1-edit typosquat across ANY subdomain."""
-    if not punycode_host or "xn--" in punycode_host or _is_ip_literal(punycode_host):
-        return None, None, set()
-
-    for brand, _, _, dot_brand in _BRAND_SPECS:
-        if punycode_host == brand or punycode_host.endswith(dot_brand):
-            return None, None, set()
-
-    case_indices: set[int] = set()
-    offset = 0
-    for label in raw_case_host.split("."):
-        if "I" in label and any(c.islower() for c in label):
-            folded_label = label.replace("I", "l").lower()
-            for brand, brand_sld, _, _ in _BRAND_SPECS:
-                if folded_label == brand_sld:
-                    for idx_in_lbl, ch in enumerate(label):
-                        if ch == "I":
-                            case_indices.add(offset + idx_in_lbl)
-                    return brand, "Thay chữ 'l' thường bằng chữ 'I' hoa (ASCII Homoglyph)", case_indices
-        offset += len(label) + 1
-
-    sld, reg_domain = _extract_etld_plus_1(punycode_host)
-    if not sld:
-        return None, None, set()
-
-    folded_sld = sld.replace("0", "o").replace("1", "l").replace("rn", "m").replace("vv", "w")
-    if folded_sld != sld:
-        for brand, brand_sld, brand_reg, _ in _BRAND_SPECS:
-            if folded_sld == brand_sld:
-                if reg_domain.endswith(brand_reg[len(brand_sld):]) or len(brand_sld) >= 5:
-                    return brand, "Giả mạo thị giác bằng cụm ký tự ASCII tương tự (rn→m / 0→o / 1→l / vv→w)", set()
-
-    for brand, brand_sld, _, _ in _BRAND_SPECS:
-        if len(brand_sld) >= 4 and _damerau_levenshtein_1(reg_domain, brand):
-            return brand, "Sai lệch 1 ký tự so với tên miền thương hiệu gốc (Typosquatting)", set()
-
-    return None, None, set()
-
-
-def _match_protected_brand(skeleton_host: str, punycode_host: str) -> str | None:
-    """Check whether a non-identical hostname impersonates a protected brand across any subdomain."""
-    if not skeleton_host:
-        return None
-    _, skel_reg = _extract_etld_plus_1(skeleton_host)
-    _, puny_reg = _extract_etld_plus_1(punycode_host)
-    for brand, _, _, dot_brand in _BRAND_SPECS:
-        if (skeleton_host == brand or skeleton_host.endswith(dot_brand) or skel_reg == brand) and not (
-            punycode_host == brand or punycode_host.endswith(dot_brand) or puny_reg == brand
-        ):
-            return brand
-    return None
-
-
-def _is_known_clean_domain(punycode_host: str) -> bool:
-    if not punycode_host:
-        return False
-    if any(punycode_host == sh or punycode_host.endswith("." + sh) for sh in SHARED_USER_CONTENT_HOSTS):
-        return False
-    if any(punycode_host.endswith(suf) for suf in VERIFIED_INSTITUTIONAL_SUFFIXES):
-        return True
-    return any(punycode_host == od or punycode_host.endswith("." + od) for od in VERIFIED_OFFICIAL_DOMAINS)
-
-
-def _check_verified_official_context(
-    scheme: str,
-    had_explicit_http: bool,
-    port: int | None,
-    punycode_host: str,
-    path: str,
-    raw_url: str,
-    homograph_risk: str,
-    has_backslash: bool,
-    has_open_redirect: bool,
-) -> bool:
-    """Hardened 10-gate verification for official domains (blocks dot-segments, ports, UGC, compromised .edu)."""
-    if scheme != "https" or had_explicit_http or homograph_risk != "NONE" or not punycode_host:
-        return False
-    if port not in (None, 443):
-        return False
-    if has_backslash or has_open_redirect:
-        return False
-
-    decoded_all = _multi_unquote(raw_url, rounds=2)
-    if "@" in raw_url or "@" in decoded_all or "//" in path:
-        return False
-    if INJECTION_PATTERN_RE.search(decoded_all):
-        return False
-
-    for shared in SHARED_USER_CONTENT_HOSTS:
-        if punycode_host == shared or punycode_host.endswith("." + shared):
-            return False
-
-    decoded_path = _multi_unquote(path or "/", rounds=2).replace("\\", "/")
-    norm_path = posixpath.normpath(decoded_path).lower()
-    if not norm_path.startswith("/"):
-        norm_path = "/" + norm_path
-
-    for prefix in UNTRUSTED_PLATFORM_PATH_PREFIXES:
-        if norm_path == prefix or norm_path.startswith(prefix + "/"):
-            return False
-
-    if any(punycode_host.endswith(suf) for suf in VERIFIED_INSTITUTIONAL_SUFFIXES):
-        if INSTITUTIONAL_PHISH_PATH_RE.search(norm_path):
-            return False
-        return True
-
-    if punycode_host == "canva.com" or punycode_host.endswith(".canva.com"):
-        if INSTITUTIONAL_PHISH_PATH_RE.search(norm_path):
-            return False
-
-    for official in VERIFIED_OFFICIAL_DOMAINS:
-        if punycode_host == official or punycode_host.endswith("." + official):
-            return True
-    return False
-
-
 def _has_external_open_redirect(query: str, source_punycode_host: str) -> bool:
-    """Return True if query contains a redirect to an external or untrusted target (allows verified same-root OAuth)."""
+    """Return True if query redirects to an external domain (allows generic HTTPS same-root OAuth)."""
     if not query:
         return False
     decoded_query = _multi_unquote(query, rounds=3)
-    src_is_clean = _is_known_clean_domain(source_punycode_host)
     src_reg = _extract_etld_plus_1(source_punycode_host)[1] if source_punycode_host else ""
 
     for m in OPEN_REDIRECT_PARAM_RE.finditer("?" + decoded_query):
@@ -374,27 +184,17 @@ def _has_external_open_redirect(query: str, source_punycode_host: str) -> bool:
         if not EXTERNAL_SCHEME_HEAD_RE.match(raw_val):
             continue
         target_val = raw_val.lstrip(" \t+")
-        # Allow strictly HTTPS same-registrable-domain OAuth redirect (e.g. signin.aws.amazon.com -> console.aws.amazon.com)
-        if src_is_clean and target_val.lower().startswith("https://") and "\\" not in target_val and "@" not in target_val:
+        if target_val.lower().startswith("https://") and "\\" not in target_val and "@" not in target_val:
             try:
                 tp = urlsplit(target_val)
                 thost = (tp.hostname or "").strip().lower()
                 tport = tp.port
                 if (
                     thost
+                    and tport in (None, 443)
                     and _extract_etld_plus_1(thost)[1] == src_reg
                     and not (tp.query and OPEN_REDIRECT_PARAM_RE.search("?" + tp.query))
-                    and _check_verified_official_context(
-                        scheme="https",
-                        had_explicit_http=False,
-                        port=tport,
-                        punycode_host=thost,
-                        path=tp.path or "/",
-                        raw_url=target_val,
-                        homograph_risk="NONE",
-                        has_backslash=False,
-                        has_open_redirect=False,
-                    )
+                    and not INJECTION_PATTERN_RE.search(_multi_unquote(target_val, rounds=2))
                 ):
                     continue
             except ValueError:
@@ -404,7 +204,7 @@ def _has_external_open_redirect(query: str, source_punycode_host: str) -> bool:
 
 
 def analyze_url_homograph(url: str) -> dict:
-    """Inspect URL hostname using 2-way IDNA, eTLD+1 typosquatting, same-root OAuth check, and Unicode X-Ray."""
+    """Inspect URL using generic 2-way IDNA, mixed-script Unicode rules, and RFC 3986 normalization."""
     raw = str(url).strip()
     compact_lower = ASCII_CTRL_WHITESPACE_RE.sub("", raw).lower()
 
@@ -451,7 +251,6 @@ def analyze_url_homograph(url: str) -> dict:
     has_backslash_confusion = "\\" in authority_head
 
     has_explicit_scheme = "://" in raw
-    had_explicit_http = raw.lower().startswith("http://")
     parse_target = raw.replace("\\", "/") if has_backslash_confusion else raw
     parse_target = parse_target if "://" in parse_target else "//" + parse_target
 
@@ -460,7 +259,6 @@ def analyze_url_homograph(url: str) -> dict:
     try:
         parsed = urlsplit(parse_target)
         scheme = (parsed.scheme or "").lower()
-        raw_case_hostname = (parsed.netloc.split("@")[-1].split(":")[0] if parsed.netloc else "").strip("[] ")
         raw_hostname = (parsed.hostname or "").strip().lower()
         path = parsed.path or ""
         query = parsed.query or ""
@@ -478,7 +276,7 @@ def analyze_url_homograph(url: str) -> dict:
             invalid_port = True
             port_str = ""
     except (ValueError, TypeError):
-        scheme, raw_case_hostname, raw_hostname, path, query, fragment, userinfo, port_str = "", "", "", "", "", "", "", ""
+        scheme, raw_hostname, path, query, fragment, userinfo, port_str = "", "", "", "", "", "", ""
 
     suspicious_file_tld = raw_hostname.endswith(FILE_LIKE_TLDS)
 
@@ -502,57 +300,45 @@ def analyze_url_homograph(url: str) -> dict:
                 idna_error = True
 
     has_open_redirect = _has_external_open_redirect(query, punycode_host)
-    is_known_clean = _is_known_clean_domain(punycode_host)
     if not scheme:
-        scheme = "https" if is_known_clean else "http"
+        scheme = "http"
 
-    if raw_hostname:
-        if not has_explicit_scheme and not is_known_clean:
-            normalized_url = raw
-        else:
-            host_netloc = f"[{punycode_host}]" if ":" in punycode_host else punycode_host
-            netloc_for_ml = f"{userinfo}{host_netloc}{port_str}"
-            kept_frag = "" if (not fragment or BENIGN_ANCHOR_RE.match(fragment)) else fragment
-            ml_path = "" if (path == "/" and not query and not kept_frag and is_known_clean) else path
-            normalized_url = urlunsplit((scheme, netloc_for_ml, ml_path, query, kept_frag))
+    # Generic RFC 3986 normalization (no domain/TLD hardcoding):
+    # lowercase scheme/host and strip benign #anchor (preserve '/' so *.web.app/ phishing signals remain intact)
+    if raw_hostname and has_explicit_scheme:
+        host_netloc = f"[{punycode_host}]" if ":" in punycode_host else punycode_host
+        netloc_for_ml = f"{userinfo}{host_netloc}{port_str}"
+        kept_frag = "" if (not fragment or BENIGN_ANCHOR_RE.match(fragment)) else fragment
+        normalized_url = urlunsplit((scheme, netloc_for_ml, path, query, kept_frag))
     else:
         normalized_url = raw
 
     skeleton_host = _to_skeleton(unicode_host)
-    spoofed_brand = _match_protected_brand(skeleton_host, punycode_host)
-    typosquat_brand, typosquat_reason, case_spoof_indices = (None, None, set())
-    if not spoofed_brand:
-        typosquat_brand, typosquat_reason, case_spoof_indices = _detect_ascii_typosquat(raw_case_hostname, punycode_host)
-        if typosquat_brand:
-            spoofed_brand = typosquat_brand
-
-    display_host = raw_case_hostname if case_spoof_indices else unicode_host
+    display_host = unicode_host
 
     char_xray = []
     suspicious_chars = []
     all_scripts = set()
     has_zero_width = False
+    has_confusable = False
 
     for idx, ch in enumerate(display_host):
         script, uname = _classify_char_script(ch)
-        is_case_spoof = idx in case_spoof_indices
-        is_non_latin_risk = (
-            script in {"GREEK", "CYRILLIC", "ZERO_WIDTH", "IPA_SPOOF", "OTHER_NON_ASCII"}
-            or is_case_spoof
-            or (script == "LATIN_EXT" and bool(spoofed_brand))
-        )
         if script == "ZERO_WIDTH":
             has_zero_width = True
         if script not in {"ASCII_SYMBOL"}:
             all_scripts.add(script)
 
-        lookalike = "l" if is_case_spoof else CONFUSABLE_MAP.get(ch)
+        lookalike = CONFUSABLE_MAP.get(ch)
+        if lookalike:
+            has_confusable = True
+        is_non_latin_risk = script in {"GREEK", "CYRILLIC", "ZERO_WIDTH", "IPA_SPOOF", "OTHER_NON_ASCII"}
         if is_non_latin_risk or ord(ch) > 127:
             suspicious_chars.append({
                 "index": idx,
                 "char": ch,
                 "codepoint": f"U+{ord(ch):04X}",
-                "script": "ASCII_SPOOF" if is_case_spoof else script,
+                "script": script,
                 "unicode_name": uname,
                 "lookalike_latin": lookalike,
             })
@@ -573,6 +359,8 @@ def analyze_url_homograph(url: str) -> dict:
             for c in label
             if _classify_char_script(c)[0] not in {"ASCII_SYMBOL"}
         }
+        # Generic mixed-script rule: mixing ASCII LATIN with another script (Greek/Cyrillic/IPA/Other)
+        # or mixing LATIN_EXT with LATIN on generic ASCII commercial TLDs
         if len(label_scripts - {"LATIN_EXT"}) > 1 or (
             "LATIN_EXT" in label_scripts
             and "LATIN" in label_scripts
@@ -591,33 +379,24 @@ def analyze_url_homograph(url: str) -> dict:
     has_non_ascii = any(ord(c) > 127 for c in unicode_host)
     is_punycode = "xn--" in punycode_host
 
+    # Purely generic risk grading (no brand/domain list):
+    # - HIGH: Zero-Width, invalid IDNA, invalid port, dangerous URI, backslash, open-redirect, .zip/.mov,
+    #         or mixed-script (especially with UTS #39 confusables)
+    # - NOTICE: Single-script Punycode/non-ASCII IDN (e.g. whole-script Cyrillic) — flagged as notice, ML decides
     if (
-        is_mixed_script
-        or spoofed_brand
-        or has_zero_width
+        has_zero_width
         or idna_error
         or invalid_port
         or has_backslash_confusion
         or has_open_redirect
         or suspicious_file_tld
+        or (is_mixed_script and (has_confusable or len(mixed_labels) > 0))
     ):
         homograph_risk = "HIGH"
     elif has_non_ascii or is_punycode:
         homograph_risk = "NOTICE"
     else:
         homograph_risk = "NONE"
-
-    verified_official_context = _check_verified_official_context(
-        scheme=scheme,
-        had_explicit_http=had_explicit_http,
-        port=port_num,
-        punycode_host=punycode_host,
-        path=path,
-        raw_url=raw,
-        homograph_risk=homograph_risk,
-        has_backslash=has_backslash_confusion,
-        has_open_redirect=has_open_redirect,
-    )
 
     parts = [p for p in display_host.split(".") if p]
     subdomain = ".".join(parts[:-2]) if len(parts) > 2 else ""
@@ -639,8 +418,8 @@ def analyze_url_homograph(url: str) -> dict:
         "has_backslash_confusion": has_backslash_confusion,
         "has_open_redirect": has_open_redirect,
         "suspicious_file_tld": suspicious_file_tld,
-        "verified_official_context": verified_official_context,
-        "case_spoof_indices": sorted(case_spoof_indices),
+        "verified_official_context": False,
+        "case_spoof_indices": [],
         "scripts": sorted(all_scripts),
         "mixed_labels": mixed_labels,
         "has_greek": has_greek,
@@ -650,8 +429,8 @@ def analyze_url_homograph(url: str) -> dict:
         "is_punycode": is_punycode,
         "is_mixed_script": is_mixed_script,
         "skeleton_hostname": skeleton_host,
-        "spoofed_brand": spoofed_brand,
-        "typosquat_reason": typosquat_reason,
+        "spoofed_brand": None,
+        "typosquat_reason": None,
         "homograph_risk": homograph_risk,
         "suspicious_chars": suspicious_chars,
         "char_xray": char_xray,
