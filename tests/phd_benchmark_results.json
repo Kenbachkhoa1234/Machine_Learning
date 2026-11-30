@@ -18,7 +18,7 @@
       "f1_phish_pct": 97.806,
       "fpr_pct": 0.262,
       "fnr_pct": 3.957,
-      "batch_seconds": 0.51
+      "batch_seconds": 0.55
     },
     "hybrid_web_10k": {
       "total": 10000,
@@ -36,7 +36,7 @@
       "f1_phish_pct": 97.015,
       "fpr_pct": 0.122,
       "fnr_pct": 5.643,
-      "batch_seconds": 2.52
+      "batch_seconds": 2.36
     },
     "sample_fn_missed_phish": [
       "https://mchangex.com/",
@@ -61,9 +61,9 @@
   "benchmark_ood": {
     "total_ood_cases": 56,
     "raw_ml_realworld_correct": 37,
-    "hybrid_realworld_correct": 46,
-    "avg_api_latency_ms": 49.19,
-    "p95_api_latency_ms": 66.58,
+    "hybrid_realworld_correct": 52,
+    "avg_api_latency_ms": 37.91,
+    "p95_api_latency_ms": 43.17,
     "cases": [
       {
         "id": "G1-01",
@@ -75,7 +75,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 85.9,
+        "latency_ms": 91.81,
         "hybrid_matches_truth": true
       },
       {
@@ -88,7 +88,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 66.23,
+        "latency_ms": 41.75,
         "hybrid_matches_truth": true
       },
       {
@@ -101,7 +101,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 55.9,
+        "latency_ms": 35.16,
         "hybrid_matches_truth": true
       },
       {
@@ -114,7 +114,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Kết nối sử dụng giao thức HTTP không được mã hóa bảo mật.",
-        "latency_ms": 60.6,
+        "latency_ms": 47.96,
         "hybrid_matches_truth": false
       },
       {
@@ -127,7 +127,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 50.48,
+        "latency_ms": 36.39,
         "hybrid_matches_truth": true
       },
       {
@@ -140,7 +140,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 51.06,
+        "latency_ms": 46.9,
         "hybrid_matches_truth": true
       },
       {
@@ -153,7 +153,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 50.55,
+        "latency_ms": 38.08,
         "hybrid_matches_truth": true
       },
       {
@@ -166,7 +166,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 48.81,
+        "latency_ms": 36.32,
         "hybrid_matches_truth": true
       },
       {
@@ -179,7 +179,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 53.14,
+        "latency_ms": 35.86,
         "hybrid_matches_truth": true
       },
       {
@@ -192,7 +192,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 55.98,
+        "latency_ms": 36.43,
         "hybrid_matches_truth": true
       },
       {
@@ -205,7 +205,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Hình thái cấu trúc và độ phức tạp của đường dẫn mang đặc trưng của liên kết lừa đảo (Phishing).",
-        "latency_ms": 68.78,
+        "latency_ms": 38.81,
         "hybrid_matches_truth": false
       },
       {
@@ -218,7 +218,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 60.99,
+        "latency_ms": 36.24,
         "hybrid_matches_truth": true
       },
       {
@@ -231,7 +231,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 42.66,
+        "latency_ms": 36.22,
         "hybrid_matches_truth": true
       },
       {
@@ -244,7 +244,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Hình thái cấu trúc và độ phức tạp của đường dẫn mang đặc trưng của liên kết lừa đảo (Phishing).",
-        "latency_ms": 43.17,
+        "latency_ms": 37.44,
         "hybrid_matches_truth": false
       },
       {
@@ -257,7 +257,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 42.19,
+        "latency_ms": 39.13,
         "hybrid_matches_truth": true
       },
       {
@@ -270,7 +270,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 42.28,
+        "latency_ms": 37.69,
         "hybrid_matches_truth": true
       },
       {
@@ -283,7 +283,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 51.98,
+        "latency_ms": 40.36,
         "hybrid_matches_truth": true
       },
       {
@@ -296,7 +296,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 37.74,
+        "latency_ms": 40.48,
         "hybrid_matches_truth": true
       },
       {
@@ -309,7 +309,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Hình thái cấu trúc và độ phức tạp của đường dẫn mang đặc trưng của liên kết lừa đảo (Phishing).",
-        "latency_ms": 36.02,
+        "latency_ms": 36.65,
         "hybrid_matches_truth": false
       },
       {
@@ -322,7 +322,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "LEGITIMATE",
         "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 45.73,
+        "latency_ms": 35.36,
         "hybrid_matches_truth": true
       },
       {
@@ -334,8 +334,8 @@
         "raw_ml_prob": 0.0049,
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "PHISHING",
-        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'а' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)), 'ӏ' (Kirin (Cyrillic)) (tên miền thực tế: www.xn--80ak6aa92e.com).",
-        "latency_ms": 43.16,
+        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'apple.com' — phát hiện ký tự đồng hình khác bảng mã: 'а' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)), 'ӏ' (Kirin (Cyrillic)) (tên miền thực tế: www.xn--80ak6aa92e.com).",
+        "latency_ms": 38.3,
         "hybrid_matches_truth": true
       },
       {
@@ -347,8 +347,8 @@
         "raw_ml_prob": 0.7633,
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
-        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'а' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)), 'ӏ' (Kirin (Cyrillic)) (tên miền thực tế: www.xn--80ak6aa92e.com).",
-        "latency_ms": 42.39,
+        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'apple.com' — phát hiện ký tự đồng hình khác bảng mã: 'а' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)), 'ӏ' (Kirin (Cyrillic)) (tên miền thực tế: www.xn--80ak6aa92e.com).",
+        "latency_ms": 36.63,
         "hybrid_matches_truth": true
       },
       {
@@ -360,8 +360,8 @@
         "raw_ml_prob": 0.4584,
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "PHISHING",
-        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'α' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--cloudflre-wxg.com).",
-        "latency_ms": 41.51,
+        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'cloudflare.com' — phát hiện ký tự đồng hình khác bảng mã: 'α' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--cloudflre-wxg.com).",
+        "latency_ms": 37.16,
         "hybrid_matches_truth": true
       },
       {
@@ -373,8 +373,8 @@
         "raw_ml_prob": 0.4667,
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "PHISHING",
-        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)), 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--ggle-0nda.com).",
-        "latency_ms": 67.65,
+        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'google.com' — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)), 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--ggle-0nda.com).",
+        "latency_ms": 34.54,
         "hybrid_matches_truth": true
       },
       {
@@ -387,7 +387,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ⅼ' (Ký tự đặc biệt ngoài ASCII) (tên miền thực tế: www.cloudflare.com).",
-        "latency_ms": 60.08,
+        "latency_ms": 33.48,
         "hybrid_matches_truth": true
       },
       {
@@ -399,8 +399,8 @@
         "raw_ml_prob": 0.0016,
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "PHISHING",
-        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'р' (Kirin (Cyrillic)), 'а' (Kirin (Cyrillic)), 'у' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)) (tên miền thực tế: www.xn--80aa0cbo65f.com).",
-        "latency_ms": 41.97,
+        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'paypal.com' — phát hiện ký tự đồng hình khác bảng mã: 'р' (Kirin (Cyrillic)), 'а' (Kirin (Cyrillic)), 'у' (Kirin (Cyrillic)), 'р' (Kirin (Cyrillic)) (tên miền thực tế: www.xn--80aa0cbo65f.com).",
+        "latency_ms": 39.08,
         "hybrid_matches_truth": true
       },
       {
@@ -412,8 +412,8 @@
         "raw_ml_prob": 0.0076,
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "PHISHING",
-        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--vietcmbank-lqh.com.vn).",
-        "latency_ms": 52.93,
+        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'vietcombank.com.vn' — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--vietcmbank-lqh.com.vn).",
+        "latency_ms": 35.13,
         "hybrid_matches_truth": true
       },
       {
@@ -426,7 +426,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Phát hiện ký tự tàng hình (Zero-Width) chèn ẩn trong tên miền nhằm đánh lừa hiển thị.",
-        "latency_ms": 50.07,
+        "latency_ms": 34.85,
         "hybrid_matches_truth": true
       },
       {
@@ -438,8 +438,8 @@
         "raw_ml_prob": 0.0016,
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "PHISHING",
-        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ạ' (Latin mở rộng có dấu) (tên miền thực tế: www.xn--amzon-k11b.com).",
-        "latency_ms": 42.5,
+        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'amazon.com' — phát hiện ký tự đồng hình khác bảng mã: 'ạ' (Latin mở rộng có dấu) (tên miền thực tế: www.xn--amzon-k11b.com).",
+        "latency_ms": 34.65,
         "hybrid_matches_truth": true
       },
       {
@@ -451,8 +451,8 @@
         "raw_ml_prob": 0.9767,
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
-        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)), 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--ggle-0nda.com).",
-        "latency_ms": 59.66,
+        "reason_1": "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'google.com' — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)), 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--ggle-0nda.com).",
+        "latency_ms": 33.06,
         "hybrid_matches_truth": true
       },
       {
@@ -463,10 +463,10 @@
         "real_truth": "PHISHING",
         "raw_ml_prob": 0.0,
         "raw_ml_verdict": "LEGITIMATE",
-        "hybrid_verdict": "LEGITIMATE",
-        "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 57.42,
-        "hybrid_matches_truth": false
+        "hybrid_verdict": "PHISHING",
+        "reason_1": "Phát hiện tên miền giả mạo thương hiệu 'paypal.com': Thay chữ 'l' thường bằng chữ 'I' hoa (ASCII Homoglyph).",
+        "latency_ms": 37.61,
+        "hybrid_matches_truth": true
       },
       {
         "id": "G4-02",
@@ -476,10 +476,10 @@
         "real_truth": "PHISHING",
         "raw_ml_prob": 0.0,
         "raw_ml_verdict": "LEGITIMATE",
-        "hybrid_verdict": "LEGITIMATE",
-        "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 42.23,
-        "hybrid_matches_truth": false
+        "hybrid_verdict": "PHISHING",
+        "reason_1": "Phát hiện tên miền giả mạo thương hiệu 'microsoft.com': Giả mạo thị giác bằng cụm ký tự ASCII tương tự (rn→m / 0→o / 1→l / vv→w).",
+        "latency_ms": 33.15,
+        "hybrid_matches_truth": true
       },
       {
         "id": "G4-03",
@@ -489,10 +489,10 @@
         "real_truth": "PHISHING",
         "raw_ml_prob": 0.0794,
         "raw_ml_verdict": "LEGITIMATE",
-        "hybrid_verdict": "LEGITIMATE",
-        "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 46.36,
-        "hybrid_matches_truth": false
+        "hybrid_verdict": "PHISHING",
+        "reason_1": "Phát hiện tên miền giả mạo thương hiệu 'google.com': Giả mạo thị giác bằng cụm ký tự ASCII tương tự (rn→m / 0→o / 1→l / vv→w).",
+        "latency_ms": 34.38,
+        "hybrid_matches_truth": true
       },
       {
         "id": "G4-04",
@@ -502,10 +502,10 @@
         "real_truth": "PHISHING",
         "raw_ml_prob": 0.0,
         "raw_ml_verdict": "LEGITIMATE",
-        "hybrid_verdict": "LEGITIMATE",
-        "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 46.62,
-        "hybrid_matches_truth": false
+        "hybrid_verdict": "PHISHING",
+        "reason_1": "Phát hiện tên miền giả mạo thương hiệu 'whatsapp.com': Giả mạo thị giác bằng cụm ký tự ASCII tương tự (rn→m / 0→o / 1→l / vv→w).",
+        "latency_ms": 34.17,
+        "hybrid_matches_truth": true
       },
       {
         "id": "G4-05",
@@ -515,10 +515,10 @@
         "real_truth": "PHISHING",
         "raw_ml_prob": 0.008,
         "raw_ml_verdict": "LEGITIMATE",
-        "hybrid_verdict": "LEGITIMATE",
-        "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 35.58,
-        "hybrid_matches_truth": false
+        "hybrid_verdict": "PHISHING",
+        "reason_1": "Phát hiện tên miền giả mạo thương hiệu 'cloudflare.com': Sai lệch 1 ký tự so với tên miền thương hiệu gốc (Typosquatting).",
+        "latency_ms": 35.01,
+        "hybrid_matches_truth": true
       },
       {
         "id": "G4-06",
@@ -528,10 +528,10 @@
         "real_truth": "PHISHING",
         "raw_ml_prob": 0.0,
         "raw_ml_verdict": "LEGITIMATE",
-        "hybrid_verdict": "LEGITIMATE",
-        "reason_1": "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
-        "latency_ms": 39.94,
-        "hybrid_matches_truth": false
+        "hybrid_verdict": "PHISHING",
+        "reason_1": "Phát hiện tên miền giả mạo thương hiệu 'google.com': Sai lệch 1 ký tự so với tên miền thương hiệu gốc (Typosquatting).",
+        "latency_ms": 34.18,
+        "hybrid_matches_truth": true
       },
       {
         "id": "G4-07",
@@ -543,7 +543,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản.",
-        "latency_ms": 42.46,
+        "latency_ms": 33.45,
         "hybrid_matches_truth": true
       },
       {
@@ -556,7 +556,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản.",
-        "latency_ms": 37.91,
+        "latency_ms": 37.69,
         "hybrid_matches_truth": true
       },
       {
@@ -569,7 +569,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Tham số truy vấn chứa đường dẫn chuyển hướng mở (Open Redirect) dẫn sang một địa chỉ bên ngoài.",
-        "latency_ms": 37.43,
+        "latency_ms": 32.26,
         "hybrid_matches_truth": true
       },
       {
@@ -582,7 +582,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Phát hiện ký tự gạch chéo ngược ('\\') bất thường trong vùng định danh máy chủ nhằm đánh lừa bộ phân tích đường dẫn.",
-        "latency_ms": 41.84,
+        "latency_ms": 35.6,
         "hybrid_matches_truth": true
       },
       {
@@ -595,7 +595,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Đường dẫn chứa ký tự '@' có thể đánh lừa trình duyệt chuyển hướng sang máy chủ đích khác.",
-        "latency_ms": 34.22,
+        "latency_ms": 33.63,
         "hybrid_matches_truth": true
       },
       {
@@ -608,7 +608,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Tên miền sử dụng đuôi mở rộng trùng với định dạng tệp tin (.zip / .mov), dễ gây nhầm lẫn là tệp tải về.",
-        "latency_ms": 47.49,
+        "latency_ms": 33.35,
         "hybrid_matches_truth": true
       },
       {
@@ -621,7 +621,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Đường dẫn chứa ký tự '@' có thể đánh lừa trình duyệt chuyển hướng sang máy chủ đích khác.",
-        "latency_ms": 47.81,
+        "latency_ms": 35.72,
         "hybrid_matches_truth": true
       },
       {
@@ -634,7 +634,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Đường dẫn chứa cấu trúc chuyển hướng lồng nhau bất thường ('//').",
-        "latency_ms": 51.32,
+        "latency_ms": 39.0,
         "hybrid_matches_truth": true
       },
       {
@@ -647,7 +647,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Hình thái cấu trúc và độ phức tạp của đường dẫn mang đặc trưng của liên kết lừa đảo (Phishing).",
-        "latency_ms": 57.87,
+        "latency_ms": 39.4,
         "hybrid_matches_truth": true
       },
       {
@@ -660,7 +660,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản.",
-        "latency_ms": 40.85,
+        "latency_ms": 39.33,
         "hybrid_matches_truth": true
       },
       {
@@ -673,7 +673,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản.",
-        "latency_ms": 56.06,
+        "latency_ms": 35.73,
         "hybrid_matches_truth": true
       },
       {
@@ -686,7 +686,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản.",
-        "latency_ms": 49.52,
+        "latency_ms": 40.81,
         "hybrid_matches_truth": true
       },
       {
@@ -699,7 +699,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Sử dụng giao thức URI thực thi hoặc nhúng nội dung trực tiếp không an toàn (javascript:).",
-        "latency_ms": 53.89,
+        "latency_ms": 35.28,
         "hybrid_matches_truth": true
       },
       {
@@ -712,7 +712,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Sử dụng giao thức URI thực thi hoặc nhúng nội dung trực tiếp không an toàn (data:).",
-        "latency_ms": 30.09,
+        "latency_ms": 41.93,
         "hybrid_matches_truth": true
       },
       {
@@ -725,7 +725,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Sử dụng trực tiếp địa chỉ IP thay vì tên miền định danh hợp lệ.",
-        "latency_ms": 56.14,
+        "latency_ms": 38.2,
         "hybrid_matches_truth": true
       },
       {
@@ -738,7 +738,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Sử dụng trực tiếp địa chỉ IP thay vì tên miền định danh hợp lệ.",
-        "latency_ms": 45.02,
+        "latency_ms": 34.91,
         "hybrid_matches_truth": true
       },
       {
@@ -751,7 +751,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Kết nối sử dụng giao thức HTTP không được mã hóa bảo mật.",
-        "latency_ms": 46.99,
+        "latency_ms": 34.24,
         "hybrid_matches_truth": true
       },
       {
@@ -764,7 +764,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Hình thái cấu trúc và độ phức tạp của đường dẫn mang đặc trưng của liên kết lừa đảo (Phishing).",
-        "latency_ms": 58.52,
+        "latency_ms": 33.19,
         "hybrid_matches_truth": true
       },
       {
@@ -777,7 +777,7 @@
         "raw_ml_verdict": "LEGITIMATE",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản.",
-        "latency_ms": 41.19,
+        "latency_ms": 39.76,
         "hybrid_matches_truth": true
       },
       {
@@ -790,7 +790,7 @@
         "raw_ml_verdict": "PHISHING",
         "hybrid_verdict": "PHISHING",
         "reason_1": "Hình thái cấu trúc và độ phức tạp của đường dẫn mang đặc trưng của liên kết lừa đảo (Phishing).",
-        "latency_ms": 57.97,
+        "latency_ms": 39.27,
         "hybrid_matches_truth": true
       }
     ]

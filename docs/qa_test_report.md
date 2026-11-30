@@ -2,7 +2,7 @@
 
 **Dự án:** Machine Learning in URL Detection  
 **Kiến trúc đang chạy:** Generic Unicode/IDNA Guard (`homograph_guard.py`, **0% hardcode brand/domain**) + Collision-Free SHA-256 SQLite WAL (`security_store.py`) + `Random Forest` (Data-Centric Retrained, ngưỡng `0.70`)  
-**Tổng kết kiểm thử:** **45 / 45 Automated Cases PASS (100%)** (`37/37` URL, IDN tổng quát & Red-Team Cases + `8/8` Security, Anti-Cache-Poisoning & CSP Header Cases)
+**Tổng kết kiểm thử:** **50 / 50 Automated Cases PASS (100%)** (`42/42` URL, IDN, ASCII Brand-Impersonation & Red-Team Cases + `8/8` Security, Anti-Cache-Poisoning & CSP Header Cases)
 
 ---
 
@@ -21,11 +21,11 @@
 
 ---
 
-## 2. Tổng hợp 37 Test Cases URL, Generic IDN & Red-Team (37/37 PASS)
+## 2. Tổng hợp 42 Test Cases URL, IDN, Brand-Impersonation & Red-Team (42/42 PASS)
 
 - **Nhóm 1 — URL Hợp lệ (`7/7 PASS`)**: `https://www.google.com`, `https://www.cloudflare.com`, `https://www.vietcombank.com.vn`, `https://www.uni-mainz.de`, `HTTPS://WWW.GITHUB.COM`, `https://www.wikipedia.org#top`, `https://www.voicefmradio.co.uk`.
 - **Nhóm 2 — Phishing Cổ điển & Lexical (`12/12 PASS`)**: Bắt trọn IPv4/IPv6, cổng `:8080`, `@`, `//`, mã hóa `%xx`, `pages.dev`, `github.io`, `www.seedjfly.top`, root phishing ngắn có HTTPS.
-- **Nhóm 3 — Generic Unicode / Mixed-Script / IPA / Zero-Width (`8/8 PASS`)**: Bắt bằng quy tắc `unicodedata` + `CONFUSABLE_MAP` tổng quát (không hardcode thương hiệu): `cloudflαre.com`, `gοοgle.com`, `xn--ggle-0nda.com`, `goo\u200bgle.com`, `vietcοmbank.com.vn`, `exɑmple.org`, `amạzon.com`.
+- **Nhóm 3 — Unicode / IPA / Zero-Width & ASCII Brand-Impersonation (`13/13 PASS`)**: Bắt cả trộn bảng mã (`cloudflαre.com`, `gοοgle.com`, `xn--ggle-0nda.com`, `goo\u200bgle.com`, `vietcοmbank.com.vn`, `exɑmple.org`, `amạzon.com`) lẫn giả mạo ASCII (`paypaI.com`, `m.paypaI.com`, `m.rnicrosoft.com`, `g00gle.com`, `m0mo.vn`).
 - **Nhóm 4 — Giao thức Độc hại, Injection & Malformed (`10/10 PASS`)**: Chặn `javascript:`, `data:text/html`, `java\tscript:alert(1)`, Open-Redirect mã hóa 2 lớp (`%253A%252F%252F`), Backslash `\`, XSS/SQLi, port `:99999`, IPv6 lỗi cú pháp và URL `4.000` ký tự.
 
 ---

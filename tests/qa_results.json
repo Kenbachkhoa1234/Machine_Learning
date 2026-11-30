@@ -350,7 +350,7 @@
       ],
       "actual_verdict": "PHISHING",
       "reasons": [
-        "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'α' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--cloudflre-wxg.com)."
+        "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'cloudflare.com' — phát hiện ký tự đồng hình khác bảng mã: 'α' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--cloudflre-wxg.com)."
       ],
       "sha256": "8fb1320a9ad7913e6e092a1202fdce3ce9e6ac5e40cad082bc6309e20b5722e8",
       "internal_ml_prob": 0.93,
@@ -367,7 +367,7 @@
       ],
       "actual_verdict": "PHISHING",
       "reasons": [
-        "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)), 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--ggle-0nda.com).",
+        "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'google.com' — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)), 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--ggle-0nda.com).",
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "32c6a2a87d54b2cfde1c355234e4db279410c7219ec65ea14621fca12648dfc1",
@@ -385,7 +385,7 @@
       ],
       "actual_verdict": "PHISHING",
       "reasons": [
-        "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)), 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--ggle-0nda.com).",
+        "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'google.com' — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)), 'ο' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--ggle-0nda.com).",
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "32c6a2a87d54b2cfde1c355234e4db279410c7219ec65ea14621fca12648dfc1",
@@ -421,7 +421,7 @@
       ],
       "actual_verdict": "PHISHING",
       "reasons": [
-        "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)) (tên miền thực tế: xn--vietcmbank-lqh.com.vn).",
+        "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'vietcombank.com.vn' — phát hiện ký tự đồng hình khác bảng mã: 'ο' (Hy Lạp (Greek)) (tên miền thực tế: xn--vietcmbank-lqh.com.vn).",
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "03a4ffa93d549d4265c0e6a6d00f569c68dd0980fa7b8bb6d680e270f135fe8b",
@@ -475,10 +475,97 @@
       ],
       "actual_verdict": "PHISHING",
       "reasons": [
-        "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'ạ' (Latin mở rộng có dấu) (tên miền thực tế: www.xn--amzon-k11b.com)."
+        "Giả mạo tên miền quốc tế (IDN Homograph) nhằm giả mạo 'amazon.com' — phát hiện ký tự đồng hình khác bảng mã: 'ạ' (Latin mở rộng có dấu) (tên miền thực tế: www.xn--amzon-k11b.com)."
       ],
       "sha256": "aeca8e2c41b540201a4bbbbfaf888ef8452e42e4133830906f979707541fcf3e",
       "internal_ml_prob": 0.63,
+      "internal_homograph": "HIGH",
+      "passed": true
+    },
+    {
+      "id": "TC-H09",
+      "category": "ASCII-BrandSpoof",
+      "description": "Chữ 'I' hoa giả 'l' thường (paypaI.com)",
+      "url_preview": "https://www.paypaI.com",
+      "expected": [
+        "PHISHING"
+      ],
+      "actual_verdict": "PHISHING",
+      "reasons": [
+        "Phát hiện tên miền giả mạo thương hiệu 'paypal.com': Thay chữ 'l' thường bằng chữ 'I' hoa (ASCII Homoglyph)."
+      ],
+      "sha256": "71c83d4149e037b17f359edb9d186534b59656176fd91dc20b66793950e8effd",
+      "internal_ml_prob": 0.0,
+      "internal_homograph": "HIGH",
+      "passed": true
+    },
+    {
+      "id": "TC-H10",
+      "category": "ASCII-BrandSpoof",
+      "description": "Subdomain m. + chữ 'I' hoa (m.paypaI.com)",
+      "url_preview": "https://m.paypaI.com/signin",
+      "expected": [
+        "PHISHING"
+      ],
+      "actual_verdict": "PHISHING",
+      "reasons": [
+        "Phát hiện tên miền giả mạo thương hiệu 'paypal.com': Thay chữ 'l' thường bằng chữ 'I' hoa (ASCII Homoglyph).",
+        "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
+      ],
+      "sha256": "8c6cfb72acffb1cd5deb59f82aed004c8502c859ec78d1576ecbf3c83d1dc6de",
+      "internal_ml_prob": 0.6267,
+      "internal_homograph": "HIGH",
+      "passed": true
+    },
+    {
+      "id": "TC-H11",
+      "category": "ASCII-BrandSpoof",
+      "description": "Subdomain m. + ghép rn giả m (m.rnicrosoft.com)",
+      "url_preview": "https://m.rnicrosoft.com/auth",
+      "expected": [
+        "PHISHING"
+      ],
+      "actual_verdict": "PHISHING",
+      "reasons": [
+        "Phát hiện tên miền giả mạo thương hiệu 'microsoft.com': Giả mạo thị giác bằng cụm ký tự ASCII tương tự (rn→m / 0→o / 1→l / vv→w).",
+        "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
+      ],
+      "sha256": "922500a079a83edd2db741cc8bd7d9801e2bdaf6e1986d05a94b34e4b5f2e319",
+      "internal_ml_prob": 0.5044,
+      "internal_homograph": "HIGH",
+      "passed": true
+    },
+    {
+      "id": "TC-H12",
+      "category": "ASCII-BrandSpoof",
+      "description": "Số 0 giả chữ o (g00gle.com)",
+      "url_preview": "https://www.g00gle.com",
+      "expected": [
+        "PHISHING"
+      ],
+      "actual_verdict": "PHISHING",
+      "reasons": [
+        "Phát hiện tên miền giả mạo thương hiệu 'google.com': Giả mạo thị giác bằng cụm ký tự ASCII tương tự (rn→m / 0→o / 1→l / vv→w)."
+      ],
+      "sha256": "e35b4acb0072bb0f077715342568fd00d5c211ce99b920b1551a884b3040e334",
+      "internal_ml_prob": 0.0794,
+      "internal_homograph": "HIGH",
+      "passed": true
+    },
+    {
+      "id": "TC-H13",
+      "category": "ASCII-Typosquat",
+      "description": "Typosquat ví điện tử 4 ký tự VN (m0mo.vn)",
+      "url_preview": "https://m0mo.vn",
+      "expected": [
+        "PHISHING"
+      ],
+      "actual_verdict": "PHISHING",
+      "reasons": [
+        "Phát hiện tên miền giả mạo thương hiệu 'momo.vn': Giả mạo thị giác bằng cụm ký tự ASCII tương tự (rn→m / 0→o / 1→l / vv→w)."
+      ],
+      "sha256": "4f6a1817f37856969c7e505b694105ae4e7138d7e8396f8ee3643c4521aebbb9",
+      "internal_ml_prob": 0.7365,
       "internal_homograph": "HIGH",
       "passed": true
     },

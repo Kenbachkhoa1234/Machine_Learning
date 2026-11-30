@@ -52,6 +52,11 @@ URL_TEST_CASES = [
     ("TC-H06", "Homograph-Mixed", "Subdomain Punycode + domain lạ", "https://xn--pple-43d.evil-host.org/verify", {"PHISHING"}),
     ("TC-H07", "Homograph-IPA", "Ký tự phiên âm IPA ɑ (U+0251) trộn Latin (exɑmple.org)", "https://www.ex\u0251mple.org/login", {"PHISHING"}),
     ("TC-H08", "Homograph-LatinExt", "Ký tự Latin mở rộng có dấu (amạzon.com) trên .com", "https://www.am\u1ea1zon.com", {"PHISHING"}),
+    ("TC-H09", "ASCII-BrandSpoof", "Chữ 'I' hoa giả 'l' thường (paypaI.com)", "https://www.paypaI.com", {"PHISHING"}),
+    ("TC-H10", "ASCII-BrandSpoof", "Subdomain m. + chữ 'I' hoa (m.paypaI.com)", "https://m.paypaI.com/signin", {"PHISHING"}),
+    ("TC-H11", "ASCII-BrandSpoof", "Subdomain m. + ghép rn giả m (m.rnicrosoft.com)", "https://m.rnicrosoft.com/auth", {"PHISHING"}),
+    ("TC-H12", "ASCII-BrandSpoof", "Số 0 giả chữ o (g00gle.com)", "https://www.g00gle.com", {"PHISHING"}),
+    ("TC-H13", "ASCII-Typosquat", "Typosquat ví điện tử 4 ký tự VN (m0mo.vn)", "https://m0mo.vn", {"PHISHING"}),
 
     # --- Nhóm 4: Giao thức nguy hiểm, Red-Team Bypasses, XSS/SQLi & Malformed ---
     ("TC-M01", "Dangerous-Scheme", "JavaScript URI (XSS/Phishing vector)", "javascript:alert(document.cookie)", {"PHISHING"}),

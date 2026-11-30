@@ -100,6 +100,19 @@ MULTI_PART_PUBLIC_SUFFIXES = (
     ".com.au", ".gov.au", ".edu.au", ".com.br", ".co.jp", ".co.kr", ".com.sg",
 )
 
+# Brand-Impersonation Guard targets (like Safe Browsing / SmartScreen — NEVER used as an allowlist!)
+PROTECTED_BRANDS = {
+    "google.com", "youtube.com", "gmail.com", "facebook.com", "instagram.com",
+    "whatsapp.com", "paypal.com", "apple.com", "icloud.com", "microsoft.com", "microsoftonline.com",
+    "office.com", "live.com", "amazon.com", "netflix.com", "github.com",
+    "linkedin.com", "twitter.com", "x.com", "binance.com", "coinbase.com",
+    "cloudflare.com", "discord.com", "telegram.org", "steampowered.com", "openai.com",
+    "kaggle.com", "canva.com", "wikipedia.org",
+    "vietcombank.com.vn", "techcombank.com", "bidv.com.vn", "mbbank.com.vn",
+    "acb.com.vn", "tpb.vn", "momo.vn", "zalopay.vn", "zalo.me", "shopee.vn",
+    "tiki.vn", "lazada.vn",
+}
+
 
 def _is_ip_literal(host: str) -> bool:
     try:
@@ -125,6 +138,91 @@ def _extract_etld_plus_1(host: str) -> tuple[str, str]:
     if len(parts) >= 2:
         return parts[-2], f"{parts[-2]}.{parts[-1]}"
     return h, h
+
+
+_BRAND_SPECS: tuple[tuple[str, str, str, str], ...] = tuple(
+    (b, _extract_etld_plus_1(b)[0], _extract_etld_plus_1(b)[1], "." + b)
+    for b in PROTECTED_BRANDS
+)
+
+
+def _damerau_levenshtein_1(a: str, b: str) -> bool:
+    """Return True if strings a and b have Damerau-Levenshtein edit distance == 1."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diffs = [i for i in range(len(a)) if a[i] != b[i]]
+        if len(diffs) == 1:
+            return True
+        if len(diffs) == 2 and diffs[1] == diffs[0] + 1 and a[diffs[0]] == b[diffs[1]] and a[diffs[1]] == b[diffs[0]]:
+            return True
+        return False
+    longer, shorter = (a, b) if len(a) > len(b) else (b, a)
+    i = j = diffs = 0
+    while i < len(longer) and j < len(shorter):
+        if longer[i] != shorter[j]:
+            diffs += 1
+            if diffs > 1:
+                return False
+            i += 1
+        else:
+            i += 1
+            j += 1
+    return True
+
+
+def _detect_ascii_typosquat(raw_case_host: str, punycode_host: str) -> tuple[str | None, str | None, set[int]]:
+    """Detect ASCII visual spoofs (I->l, rn->m, vv->w, 0->o, 1->l) & 1-edit typosquat across any subdomain."""
+    if not punycode_host or "xn--" in punycode_host or _is_ip_literal(punycode_host):
+        return None, None, set()
+
+    for brand, _, _, dot_brand in _BRAND_SPECS:
+        if punycode_host == brand or punycode_host.endswith(dot_brand):
+            return None, None, set()
+
+    case_indices: set[int] = set()
+    offset = 0
+    for label in raw_case_host.split("."):
+        if "I" in label and any(c.islower() for c in label):
+            folded_label = label.replace("I", "l").lower()
+            for brand, brand_sld, _, _ in _BRAND_SPECS:
+                if folded_label == brand_sld:
+                    for idx_in_lbl, ch in enumerate(label):
+                        if ch == "I":
+                            case_indices.add(offset + idx_in_lbl)
+                    return brand, "Thay chữ 'l' thường bằng chữ 'I' hoa (ASCII Homoglyph)", case_indices
+        offset += len(label) + 1
+
+    sld, reg_domain = _extract_etld_plus_1(punycode_host)
+    if not sld:
+        return None, None, set()
+
+    folded_sld = sld.replace("0", "o").replace("1", "l").replace("rn", "m").replace("vv", "w")
+    if folded_sld != sld:
+        for brand, brand_sld, brand_reg, _ in _BRAND_SPECS:
+            if folded_sld == brand_sld:
+                if reg_domain.endswith(brand_reg[len(brand_sld):]) or len(brand_sld) >= 5:
+                    return brand, "Giả mạo thị giác bằng cụm ký tự ASCII tương tự (rn→m / 0→o / 1→l / vv→w)", set()
+
+    for brand, brand_sld, _, _ in _BRAND_SPECS:
+        if len(brand_sld) >= 4 and _damerau_levenshtein_1(reg_domain, brand):
+            return brand, "Sai lệch 1 ký tự so với tên miền thương hiệu gốc (Typosquatting)", set()
+
+    return None, None, set()
+
+
+def _match_protected_brand(skeleton_host: str, punycode_host: str) -> str | None:
+    """Check whether a non-identical Unicode/Punycode hostname visually spoofs a protected brand."""
+    if not skeleton_host:
+        return None
+    _, skel_reg = _extract_etld_plus_1(skeleton_host)
+    _, puny_reg = _extract_etld_plus_1(punycode_host)
+    for brand, _, _, dot_brand in _BRAND_SPECS:
+        if (skeleton_host == brand or skeleton_host.endswith(dot_brand) or skel_reg == brand) and not (
+            punycode_host == brand or punycode_host.endswith(dot_brand) or puny_reg == brand
+        ):
+            return brand
+    return None
 
 
 def _multi_unquote(text: str, rounds: int = 3) -> str:
@@ -259,6 +357,7 @@ def analyze_url_homograph(url: str) -> dict:
     try:
         parsed = urlsplit(parse_target)
         scheme = (parsed.scheme or "").lower()
+        raw_case_hostname = (parsed.netloc.split("@")[-1].split(":")[0] if parsed.netloc else "").strip("[] ")
         raw_hostname = (parsed.hostname or "").strip().lower()
         path = parsed.path or ""
         query = parsed.query or ""
@@ -276,7 +375,7 @@ def analyze_url_homograph(url: str) -> dict:
             invalid_port = True
             port_str = ""
     except (ValueError, TypeError):
-        scheme, raw_hostname, path, query, fragment, userinfo, port_str = "", "", "", "", "", "", ""
+        scheme, raw_case_hostname, raw_hostname, path, query, fragment, userinfo, port_str = "", "", "", "", "", "", "", ""
 
     suspicious_file_tld = raw_hostname.endswith(FILE_LIKE_TLDS)
 
@@ -315,7 +414,14 @@ def analyze_url_homograph(url: str) -> dict:
         normalized_url = raw
 
     skeleton_host = _to_skeleton(unicode_host)
-    display_host = unicode_host
+    spoofed_brand = _match_protected_brand(skeleton_host, punycode_host)
+    typosquat_brand, typosquat_reason, case_spoof_indices = (None, None, set())
+    if not spoofed_brand:
+        typosquat_brand, typosquat_reason, case_spoof_indices = _detect_ascii_typosquat(raw_case_hostname, punycode_host)
+        if typosquat_brand:
+            spoofed_brand = typosquat_brand
+
+    display_host = raw_case_hostname if case_spoof_indices else unicode_host
 
     char_xray = []
     suspicious_chars = []
@@ -325,21 +431,26 @@ def analyze_url_homograph(url: str) -> dict:
 
     for idx, ch in enumerate(display_host):
         script, uname = _classify_char_script(ch)
+        is_case_spoof = idx in case_spoof_indices
         if script == "ZERO_WIDTH":
             has_zero_width = True
         if script not in {"ASCII_SYMBOL"}:
             all_scripts.add(script)
 
-        lookalike = CONFUSABLE_MAP.get(ch)
+        lookalike = "l" if is_case_spoof else CONFUSABLE_MAP.get(ch)
         if lookalike:
             has_confusable = True
-        is_non_latin_risk = script in {"GREEK", "CYRILLIC", "ZERO_WIDTH", "IPA_SPOOF", "OTHER_NON_ASCII"}
+        is_non_latin_risk = (
+            script in {"GREEK", "CYRILLIC", "ZERO_WIDTH", "IPA_SPOOF", "OTHER_NON_ASCII"}
+            or is_case_spoof
+            or (script == "LATIN_EXT" and bool(spoofed_brand))
+        )
         if is_non_latin_risk or ord(ch) > 127:
             suspicious_chars.append({
                 "index": idx,
                 "char": ch,
                 "codepoint": f"U+{ord(ch):04X}",
-                "script": script,
+                "script": "ASCII_SPOOF" if is_case_spoof else script,
                 "unicode_name": uname,
                 "lookalike_latin": lookalike,
             })
@@ -392,6 +503,7 @@ def analyze_url_homograph(url: str) -> dict:
         or has_open_redirect
         or has_injection
         or suspicious_file_tld
+        or spoofed_brand
         or (is_mixed_script and (has_confusable or len(mixed_labels) > 0))
     ):
         homograph_risk = "HIGH"
@@ -421,7 +533,7 @@ def analyze_url_homograph(url: str) -> dict:
         "has_open_redirect": has_open_redirect,
         "suspicious_file_tld": suspicious_file_tld,
         "verified_official_context": False,
-        "case_spoof_indices": [],
+        "case_spoof_indices": sorted(case_spoof_indices),
         "scripts": sorted(all_scripts),
         "mixed_labels": mixed_labels,
         "has_greek": has_greek,
@@ -431,8 +543,8 @@ def analyze_url_homograph(url: str) -> dict:
         "is_punycode": is_punycode,
         "is_mixed_script": is_mixed_script,
         "skeleton_hostname": skeleton_host,
-        "spoofed_brand": None,
-        "typosquat_reason": None,
+        "spoofed_brand": spoofed_brand,
+        "typosquat_reason": typosquat_reason,
         "homograph_risk": homograph_risk,
         "suspicious_chars": suspicious_chars,
         "char_xray": char_xray,
