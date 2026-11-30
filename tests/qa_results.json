@@ -32,7 +32,7 @@
         "Cấu trúc định danh và giao thức mã hóa HTTPS hợp lệ."
       ],
       "sha256": "ebe995b6116d3f6b4cb65574c04df41161d689d42ad27aea61280e3c31482bb8",
-      "internal_ml_prob": 0.0077,
+      "internal_ml_prob": 0.007,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -50,7 +50,7 @@
         "Cấu trúc định danh và giao thức mã hóa HTTPS hợp lệ."
       ],
       "sha256": "96e8f924ffcd7084f83d046dd1b58331c0d6d3cf317fb8c327df6a63d6d63b38",
-      "internal_ml_prob": 0.0003,
+      "internal_ml_prob": 0.0035,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -68,7 +68,7 @@
         "Cấu trúc định danh và giao thức mã hóa HTTPS hợp lệ."
       ],
       "sha256": "84284775b90cc57d8fb6df3d54ece68a275232b138e48b6812b89e3e3273b5b5",
-      "internal_ml_prob": 0.0255,
+      "internal_ml_prob": 0.0244,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -86,7 +86,7 @@
         "Cấu trúc định danh và giao thức mã hóa HTTPS hợp lệ."
       ],
       "sha256": "364ed373161f7c156d9456180091ea53604d6abe6be8206720364c571f161d06",
-      "internal_ml_prob": 0.0025,
+      "internal_ml_prob": 0.0,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -104,7 +104,7 @@
         "Cấu trúc định danh và giao thức mã hóa HTTPS hợp lệ."
       ],
       "sha256": "2bbc3dee84a589e5051a0916beb377b442377de75977e5d8bcb4c6555f31a172",
-      "internal_ml_prob": 0.0063,
+      "internal_ml_prob": 0.0028,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -141,7 +141,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "6f9262b7ccf990088dd6795dfe0f1e82deb13a041f9f3ce42a01921dd616a12d",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.9833,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -177,7 +177,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "25b234192a895ba33f9b68f3f71e81effb3bf3e638063294c72532eee6047f99",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.9567,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -195,7 +195,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "7e465a2f61db483423d38d7da7f056cc5ac9456dddbc06366b942b9acec29fff",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.9967,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -213,7 +213,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "94e8a12e289a778ef45aeaeefebee5a014924d5f7964d69697a09bbb5f0fd549",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.9767,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -231,7 +231,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "f2d93c03f3f38f3e26c333e24ce9cb83f428709a6d217d794992e751416ee5a2",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.9967,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -265,7 +265,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "dbce48934a25a963fcb3cf981e6d684b281da6133ed0fbdcbe4a17ba53cce166",
-      "internal_ml_prob": 0.98,
+      "internal_ml_prob": 0.9767,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -284,7 +284,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "185db9d5f83af6763a550590f2d9aea21fc71796758d3d2ca50b25456d5a7bb3",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.99,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -302,7 +302,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "7d2df009064e667bc0bb3a22a8788e76a93487521ab6e2e9fa1d26a962d14ef4",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.9933,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -319,7 +319,7 @@
         "Đường dẫn chứa cấu trúc chuyển hướng lồng nhau bất thường ('//')."
       ],
       "sha256": "d9415ff904d036fef340d2deae44fb63f5e68893f368915e977d7f561a672eff",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.9667,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -336,7 +336,7 @@
         "Kết nối sử dụng giao thức HTTP không được mã hóa bảo mật."
       ],
       "sha256": "d52fc35c1a4868dcaca924592c9b3465e56bdb4745cde75b1abd74226352290c",
-      "internal_ml_prob": 0.9433,
+      "internal_ml_prob": 1.0,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -353,7 +353,7 @@
         "Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã: 'α' (Hy Lạp (Greek)) (tên miền thực tế: www.xn--cloudflre-wxg.com)."
       ],
       "sha256": "8fb1320a9ad7913e6e092a1202fdce3ce9e6ac5e40cad082bc6309e20b5722e8",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.93,
       "internal_homograph": "HIGH",
       "passed": true
     },
@@ -371,7 +371,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "32c6a2a87d54b2cfde1c355234e4db279410c7219ec65ea14621fca12648dfc1",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.87,
       "internal_homograph": "HIGH",
       "passed": true
     },
@@ -389,7 +389,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "32c6a2a87d54b2cfde1c355234e4db279410c7219ec65ea14621fca12648dfc1",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.87,
       "internal_homograph": "HIGH",
       "passed": true
     },
@@ -425,7 +425,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "03a4ffa93d549d4265c0e6a6d00f569c68dd0980fa7b8bb6d680e270f135fe8b",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.9133,
       "internal_homograph": "HIGH",
       "passed": true
     },
@@ -443,7 +443,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "934c5e8e9a0d8078c6fbd3e29df0c3fbd0071c81df602e0d1e11907159728663",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.9367,
       "internal_homograph": "HIGH",
       "passed": true
     },
@@ -461,7 +461,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "ffdac8f9f41ab09d19a0779704ea964ca09df9f79c80e8a4841fbe2501dbd7b2",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.7333,
       "internal_homograph": "HIGH",
       "passed": true
     },
@@ -495,7 +495,7 @@
         "Sử dụng giao thức URI thực thi hoặc nhúng nội dung trực tiếp không an toàn (javascript:)."
       ],
       "sha256": "46ee08efb9fdb83e71673360d8a57945a7e4d4ac433289f0c3a4927855333fe4",
-      "internal_ml_prob": 0.9967,
+      "internal_ml_prob": 1.0,
       "internal_homograph": "HIGH",
       "passed": true
     },
@@ -512,7 +512,7 @@
         "Sử dụng giao thức URI thực thi hoặc nhúng nội dung trực tiếp không an toàn (data:)."
       ],
       "sha256": "698294f522aa7133bd40e36f971b11141cc4388abc89145399cfa6a050b44f12",
-      "internal_ml_prob": 0.97,
+      "internal_ml_prob": 0.9633,
       "internal_homograph": "HIGH",
       "passed": true
     },
@@ -529,8 +529,8 @@
         "Hình thái cấu trúc và độ phức tạp của đường dẫn mang đặc trưng của liên kết lừa đảo (Phishing)."
       ],
       "sha256": "4028b580e126234e5077236964cfe92194c7b305176d549a185461d7f0090db5",
-      "internal_ml_prob": 1.0,
-      "internal_homograph": "NONE",
+      "internal_ml_prob": 0.9433,
+      "internal_homograph": "HIGH",
       "passed": true
     },
     {
@@ -546,8 +546,8 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "d162dc6dc3b5043c5b8d18f6c0955a18604e9fda2a9162a580cd5527bdf7be38",
-      "internal_ml_prob": 1.0,
-      "internal_homograph": "NONE",
+      "internal_ml_prob": 0.45,
+      "internal_homograph": "HIGH",
       "passed": true
     },
     {
@@ -581,7 +581,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "91883704dc50077b63cb97ac107d5351edaf82dacfcd789557c8131f40435e6c",
-      "internal_ml_prob": 0.95,
+      "internal_ml_prob": 0.9333,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -598,7 +598,7 @@
         "Hình thái cấu trúc và độ phức tạp của đường dẫn mang đặc trưng của liên kết lừa đảo (Phishing)."
       ],
       "sha256": "b60bbeb0b3b10254959e295489b9e5edfec98372496b1f08ce24dca44d9584bd",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.9967,
       "internal_homograph": "NONE",
       "passed": true
     },
@@ -615,7 +615,7 @@
         "Sử dụng giao thức URI thực thi hoặc nhúng nội dung trực tiếp không an toàn (javascript:)."
       ],
       "sha256": "ee775e38058544d66d6e9bc5a2377e852605fa10243563bfbbfc7f79cfc8add2",
-      "internal_ml_prob": 0.9967,
+      "internal_ml_prob": 1.0,
       "internal_homograph": "HIGH",
       "passed": true
     },
@@ -633,7 +633,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "008f27120680c657f30d7482bf69952d1288c75a17ec8a37afb32e88253f71d2",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.9233,
       "internal_homograph": "HIGH",
       "passed": true
     },
@@ -651,7 +651,7 @@
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "7eadee75a6f56b7da8c39d2eea2f12ffb8c08afee29b7af3edd2b9419408af5f",
-      "internal_ml_prob": 1.0,
+      "internal_ml_prob": 0.76,
       "internal_homograph": "HIGH",
       "passed": true
     }

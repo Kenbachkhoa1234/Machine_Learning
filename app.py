@@ -194,20 +194,15 @@ def _build_safe_reasons(verdict: str, homograph: dict, features: dict) -> list[s
             "Phát hiện ký tự tàng hình (Zero-Width) chèn ẩn trong tên miền nhằm đánh lừa hiển thị."
         )
 
-    if homograph.get("typosquat_reason") and homograph.get("spoofed_brand"):
-        reasons.append(
-            f"Phát hiện tên miền giả mạo thương hiệu '{homograph['spoofed_brand']}': {homograph['typosquat_reason']}."
-        )
-    elif homograph["is_mixed_script"] or homograph["spoofed_brand"]:
+    if homograph["is_mixed_script"]:
         non_latin = [
             f"'{c['char']}' ({SCRIPT_LABEL_VI.get(c['script'], c['script'])})"
             for c in homograph["suspicious_chars"]
             if c["script"] != "ZERO_WIDTH"
         ]
         char_note = f": {', '.join(non_latin[:4])}" if non_latin else ""
-        brand_note = f" nhằm giả mạo '{homograph['spoofed_brand']}'" if homograph["spoofed_brand"] else ""
         reasons.append(
-            f"Giả mạo tên miền quốc tế (IDN Homograph){brand_note} — phát hiện ký tự đồng hình khác bảng mã{char_note} "
+            f"Giả mạo tên miền quốc tế (IDN Homograph) — phát hiện ký tự đồng hình khác bảng mã{char_note} "
             f"(tên miền thực tế: {homograph['punycode_hostname']})."
         )
     elif homograph["is_punycode"] or homograph["has_non_ascii"]:
@@ -263,8 +258,6 @@ def _fuse_decision(homograph: dict, ml_prob: float) -> bool:
     """Return True if PHISHING, False if LEGITIMATE."""
     if homograph["homograph_risk"] == "HIGH":
         return True
-    if homograph.get("verified_official_context"):
-        return False
     return ml_prob >= DEFAULT_THRESHOLD
 
 

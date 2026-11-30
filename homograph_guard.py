@@ -300,6 +300,7 @@ def analyze_url_homograph(url: str) -> dict:
                 idna_error = True
 
     has_open_redirect = _has_external_open_redirect(query, punycode_host)
+    has_injection = bool(INJECTION_PATTERN_RE.search(_multi_unquote(raw, rounds=2)))
     if not scheme:
         scheme = "http"
 
@@ -389,6 +390,7 @@ def analyze_url_homograph(url: str) -> dict:
         or invalid_port
         or has_backslash_confusion
         or has_open_redirect
+        or has_injection
         or suspicious_file_tld
         or (is_mixed_script and (has_confusable or len(mixed_labels) > 0))
     ):
