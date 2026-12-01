@@ -189,6 +189,7 @@ def run_all():
     anti_poison_ok = (
         r_clean_1["verdict"] == "LEGITIMATE"
         and r_zw["verdict"] == "PHISHING"
+        and r_at["verdict"] == "PHISHING"
         and r_clean_cached["verdict"] == "LEGITIMATE"
         and len({r_clean_1["sha256"], r_zw["sha256"], r_at["sha256"], r_bs["sha256"]}) == 4
     )

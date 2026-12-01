@@ -178,7 +178,7 @@
       ],
       "sha256": "25b234192a895ba33f9b68f3f71e81effb3bf3e638063294c72532eee6047f99",
       "internal_ml_prob": 0.9567,
-      "internal_homograph": "NONE",
+      "internal_homograph": "HIGH",
       "passed": true
     },
     {

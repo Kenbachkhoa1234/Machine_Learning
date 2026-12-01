@@ -500,6 +500,7 @@ def analyze_url_homograph(url: str) -> dict:
         or idna_error
         or invalid_port
         or has_backslash_confusion
+        or bool(userinfo)
         or has_open_redirect
         or has_injection
         or suspicious_file_tld
