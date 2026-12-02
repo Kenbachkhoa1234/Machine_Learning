@@ -1,5 +1,6 @@
 """Optimized URL Security Checker with Collision-Free SHA-256 Persistence, Security Headers & Safe Reasons."""
 
+import os
 from pathlib import Path
 import warnings
 
@@ -25,7 +26,7 @@ from url_features import extract_url_features
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 MODEL_PATH = BASE_DIR / "phishing_url_model.pkl"
-CACHE_DB_PATH = BASE_DIR / "threat_cache.db"
+CACHE_DB_PATH = Path("/tmp/threat_cache.db") if os.environ.get("VERCEL") else BASE_DIR / "threat_cache.db"
 
 DEFAULT_THRESHOLD = 0.70
 
@@ -322,9 +323,16 @@ def serve_home():
     return FileResponse(STATIC_DIR / "index.html")
 
 
+def _client_ip(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "127.0.0.1"
+
+
 @app.post("/api/check")
 def check_url(req: CheckRequest, request: Request):
-    ip = request.client.host if request.client else "127.0.0.1"
+    ip = _client_ip(request)
     if not check_limiter.check(ip):
         return JSONResponse(
             status_code=429,
@@ -347,7 +355,7 @@ def check_url(req: CheckRequest, request: Request):
 
 @app.get("/api/history")
 def recent_history(request: Request):
-    ip = request.client.host if request.client else "127.0.0.1"
+    ip = _client_ip(request)
     if not history_limiter.check(ip):
         return JSONResponse(status_code=429, content={"items": []})
     return {"items": history_store.list_recent(limit=10)}

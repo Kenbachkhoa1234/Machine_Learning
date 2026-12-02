@@ -1,7 +1,7 @@
 fastapi>=0.115.0
 uvicorn>=0.30.0
 python-multipart>=0.0.9
-pandas>=2.0.0
+# pandas>=2.0.0 (only needed for retrain_web_model.py / benchmark_10k_and_ood.py; omitted for Vercel 250MB limit)
 numpy>=1.26.0
 scikit-learn==1.6.1
 joblib>=1.3.0

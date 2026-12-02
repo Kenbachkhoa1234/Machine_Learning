@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+docs/
+notebooks/
+tests/
+retrain_web_model.py
+LICH_SU_TRAO_DOI_DO_AN_PHISHING_URL.md
