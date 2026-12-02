@@ -1,7 +1,7 @@
-"""Generic Two-Way IDNA, Mixed-Script Unicode Guard (UTS #39), Open-Redirect & RFC 3986 Normalizer.
+"""Generic Two-Way IDNA, Mixed-Script Unicode Guard (UTS #39), Brand-Impersonation Guard & RFC 3986 Normalizer.
 
-Zero hardcoded brand lists or domain allowlists: relies purely on generic Unicode script
-boundaries, confusable character properties, IDNA validation, and URI parsing rules.
+Zero domain allowlists: combines generic Unicode script boundaries, confusable character properties,
+IDNA validation, URI parsing rules, and PROTECTED_BRANDS ASCII-skeleton/typosquat checks.
 """
 
 import ipaddress
@@ -530,6 +530,7 @@ def analyze_url_homograph(url: str) -> dict:
         "query": query or "(none)",
         "fragment": fragment or "(none)",
         "dangerous_scheme": None,
+        "has_userinfo": bool(userinfo),
         "has_backslash_confusion": has_backslash_confusion,
         "has_open_redirect": has_open_redirect,
         "suspicious_file_tld": suspicious_file_tld,

@@ -173,7 +173,7 @@
       ],
       "actual_verdict": "PHISHING",
       "reasons": [
-        "Đường dẫn chứa ký tự '@' có thể đánh lừa trình duyệt chuyển hướng sang máy chủ đích khác.",
+        "Đường dẫn chứa ký tự '@' trong vùng máy chủ có thể đánh lừa trình duyệt chuyển hướng sang đích khác.",
         "Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản."
       ],
       "sha256": "25b234192a895ba33f9b68f3f71e81effb3bf3e638063294c72532eee6047f99",

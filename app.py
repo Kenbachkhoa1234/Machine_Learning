@@ -219,8 +219,8 @@ def _build_safe_reasons(verdict: str, homograph: dict, features: dict) -> list[s
     if features.get("has_ip"):
         reasons.append("Sử dụng trực tiếp địa chỉ IP thay vì tên miền định danh hợp lệ.")
 
-    if features.get("has_at"):
-        reasons.append("Đường dẫn chứa ký tự '@' có thể đánh lừa trình duyệt chuyển hướng sang máy chủ đích khác.")
+    if homograph.get("has_userinfo"):
+        reasons.append("Đường dẫn chứa ký tự '@' trong vùng máy chủ có thể đánh lừa trình duyệt chuyển hướng sang đích khác.")
 
     if features.get("has_double_slash_path"):
         reasons.append("Đường dẫn chứa cấu trúc chuyển hướng lồng nhau bất thường ('//').")
