@@ -239,8 +239,17 @@ def _build_safe_reasons(verdict: str, homograph: dict, features: dict) -> list[s
 
 def _format_client_payload(record: dict, from_cache: bool) -> dict:
     is_phish = record["verdict"] == "PHISHING"
+    if record.get("internal_homograph") == "HIGH":
+        phish_pct = 100.0
+    else:
+        raw_prob = float(record.get("internal_ml_prob", 0.0))
+        phish_pct = round(max(0.0, min(1.0, raw_prob)) * 100.0, 1)
+    legit_pct = round(100.0 - phish_pct, 1)
+
     return {
         "verdict": record["verdict"],
+        "phishing_pct": phish_pct,
+        "legit_pct": legit_pct,
         "title": "Cảnh báo nguy hiểm (Phishing)" if is_phish else "Liên kết an toàn (Legitimate)",
         "advice": (
             "Liên kết có dấu hiệu không an toàn. Tuyệt đối không truy cập hoặc cung cấp mật khẩu, mã OTP."

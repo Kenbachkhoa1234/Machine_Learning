@@ -501,6 +501,12 @@
         <h2>${escapeHtml(d.title)}</h2>
         <p class="advice">${escapeHtml(d.advice)}</p>
 
+        <div style="display:flex; gap:12px; align-items:center; margin:0 0 14px; font-size:0.84rem; font-family:var(--mono);">
+          <span style="color:var(--danger); font-weight:700;">Phishing: ${Number(d.phishing_pct ?? 0).toFixed(1)}%</span>
+          <span style="color:var(--muted);">|</span>
+          <span style="color:var(--safe); font-weight:700;">Legitimate: ${Number(d.legit_pct ?? 0).toFixed(1)}%</span>
+        </div>
+
         <div class="domain-spotlight">
           <div>
             <span style="color:var(--muted); font-size:0.76rem; margin-right:6px;">Mục tiêu:</span>
