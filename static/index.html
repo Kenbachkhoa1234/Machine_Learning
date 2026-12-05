@@ -6,17 +6,15 @@
   <title>URL Security</title>
   <style>
     :root {
-      --bg: #070c18;
-      --card: #0f1729;
-      --card-2: #131e35;
-      --border: #1e2e4d;
-      --text: #eaf1ff;
-      --muted: #8ea3c7;
-      --accent: #0ea5e9;
+      --bg: #0b0f17;
+      --surface: #111827;
+      --surface-2: #161f30;
+      --border: #243047;
+      --text: #e5ecf6;
+      --muted: #8b9bb4;
+      --accent: #3b82f6;
       --safe: #10b981;
-      --safe-bg: rgba(16, 185, 129, 0.11);
       --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.12);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
@@ -29,120 +27,107 @@
       padding: 36px 16px 64px;
       font-family: var(--sans);
       color: var(--text);
-      background:
-        radial-gradient(circle at 20% 10%, rgba(14, 165, 233, 0.09), transparent 35%),
-        radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.05), transparent 35%),
-        var(--bg);
+      background: var(--bg);
     }
 
-    .wrapper {
-      width: 100%;
-      max-width: 780px;
-      margin: 0 auto;
-    }
+    .wrapper { width: 100%; max-width: 780px; margin: 0 auto; }
 
     .header {
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
 
     .header h1 {
-      margin: 0 0 6px;
-      font-size: 1.55rem;
+      margin: 0 0 4px;
+      font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
       color: #f8fafc;
     }
 
-    .header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    .header p { margin: 0; color: var(--muted); font-size: 0.87rem; }
 
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
-      margin-bottom: 20px;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
 
-    .input-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .input-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .url-box {
       flex: 1 1 360px;
-      padding: 14px 16px;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      background: #060a14;
+      background: var(--bg);
       color: var(--text);
       font-family: var(--mono);
-      font-size: 0.93rem;
+      font-size: 0.88rem;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .url-box:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
-    }
+    .url-box:focus { border-color: var(--accent); }
 
     .btn-check {
-      padding: 14px 24px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      padding: 11px 20px;
+      border-radius: 7px;
+      border: 1px solid #2563eb;
+      background: #2563eb;
       color: #fff;
       font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
-
-    .btn-check:hover { opacity: 0.92; }
-    .btn-check:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-ghost {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-check:hover { background: #1d4ed8; }
+    .btn-check:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .samples-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .samples-label { font-size: 0.76rem; color: var(--muted); margin-right: 2px; }
+
+    .sample-chip {
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #cbd5e1;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .sample-chip:hover { border-color: #475569; color: #fff; }
+
+    .btn-ghost {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: #475569; }
 
     .result {
-      margin-top: 20px;
-      padding: 20px;
-      border-radius: 13px;
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      animation: fadeIn 0.2s ease;
+      border-left-width: 4px;
+      background: var(--surface-2);
     }
 
-    .result.LEGITIMATE {
-      background: var(--safe-bg);
-      border-color: rgba(16, 185, 129, 0.45);
-    }
-
-    .result.PHISHING {
-      background: var(--danger-bg);
-      border-color: rgba(239, 68, 68, 0.5);
-    }
-
-    .result.ERROR {
-      background: rgba(245, 158, 11, 0.1);
-      border-color: rgba(245, 158, 11, 0.4);
-    }
+    .result.LEGITIMATE { border-left-color: var(--safe); }
+    .result.PHISHING { border-left-color: var(--danger); }
+    .result.ERROR { border-left-color: #f59e0b; }
 
     .result-top {
       display: flex;
@@ -153,208 +138,127 @@
       margin-bottom: 10px;
     }
 
-    .badge-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .badge-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .badge {
       display: inline-block;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-    }
-
-    .LEGITIMATE .badge {
-      background: rgba(16, 185, 129, 0.22);
-      color: #6ee7b7;
-    }
-
-    .PHISHING .badge {
-      background: rgba(239, 68, 68, 0.26);
-      color: #fca5a5;
-    }
-
-    .storage-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      background: rgba(15, 23, 41, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--muted);
-    }
-
-    .result h2 {
-      margin: 0 0 6px;
-      font-size: 1.18rem;
-    }
-
-    .result .advice {
-      margin: 0;
-      color: var(--text);
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-
-    /* Highlighted Domain Display */
-    .domain-spotlight {
-      margin-top: 14px;
-      padding: 10px 13px;
-      border-radius: 9px;
-      background: rgba(6, 10, 20, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 3px 9px;
+      border-radius: 4px;
       font-family: var(--mono);
-      font-size: 0.9rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .LEGITIMATE .badge { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .PHISHING .badge { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+
+    .storage-pill { font-size: 0.75rem; color: var(--muted); }
+
+    .result h2 { margin: 0 0 4px; font-size: 1.08rem; font-weight: 700; }
+    .result .advice { margin: 0 0 12px; color: #cbd5e1; font-size: 0.87rem; line-height: 1.45; }
+
+    .prob-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+
+    .prob-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+      background: #0b0f17;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .prob-fill-phish { height: 100%; background: var(--danger); }
+    .prob-fill-legit { height: 100%; background: var(--safe); }
+    .prob-phish { color: #f87171; font-weight: 600; white-space: nowrap; }
+    .prob-legit { color: #34d399; font-weight: 600; white-space: nowrap; }
+
+    .domain-spotlight {
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.86rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-    }
-
-    .flagged-char {
-      display: inline-block;
-      padding: 0 4px;
-      margin: 0 1px;
-      border-radius: 4px;
-      background: rgba(239, 68, 68, 0.32);
-      border: 1px solid #ef4444;
-      color: #fecaca;
-      font-weight: 800;
-    }
-
-    /* Reasons Box */
-    .reasons-box {
-      margin-top: 14px;
-      padding: 12px 15px;
-      border-radius: 10px;
-      background: rgba(6, 10, 20, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .reasons-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 7px;
-    }
-
-    .reasons-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.88rem;
-      line-height: 1.55;
-    }
-
-    .reasons-list li { margin-bottom: 4px; }
-
-    /* Fingerprint Footer */
-    .fingerprint-grid {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      font-size: 0.78rem;
-    }
-
-    .fp-item span {
-      display: block;
-      color: var(--muted);
-      font-size: 0.72rem;
-      margin-bottom: 2px;
-    }
-
-    .fp-item code {
-      font-family: var(--mono);
-      color: var(--text);
+      margin-bottom: 12px;
       word-break: break-all;
     }
 
-    /* Saved History Panel */
-    .history-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
+    .flagged-char {
+      color: #fca5a5;
+      font-weight: 700;
+      border-bottom: 2px solid var(--danger);
+      padding-bottom: 1px;
     }
 
-    .history-header h3 {
-      margin: 0;
-      font-size: 0.98rem;
+    .reasons-title {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
 
-    .history-list {
+    .reasons-list { margin: 0 0 12px; padding-left: 18px; font-size: 0.85rem; line-height: 1.55; color: #dbe4f0; }
+    .reasons-list li { margin-bottom: 3px; }
+
+    .fingerprint-grid {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 8px;
+      font-size: 0.76rem;
     }
+
+    .fp-item span { display: block; color: var(--muted); font-size: 0.71rem; margin-bottom: 2px; }
+    .fp-item code { font-family: var(--mono); color: var(--text); word-break: break-all; }
+
+    .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .history-header h3 { margin: 0; font-size: 0.92rem; font-weight: 600; }
+    .history-list { display: grid; gap: 6px; }
 
     .history-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 10px 13px;
-      border-radius: 10px;
-      background: var(--card-2);
+      padding: 9px 12px;
+      border-radius: 7px;
+      background: var(--bg);
       border: 1px solid var(--border);
       cursor: pointer;
-      transition: border-color 0.15s ease;
     }
 
     .history-row:hover { border-color: var(--accent); }
+    .history-left { min-width: 0; flex: 1; }
+    .history-target { font-family: var(--mono); font-size: 0.83rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-hash { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
-    .history-left {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .history-target {
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .history-hash {
-      font-family: var(--mono);
-      font-size: 0.73rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .mini-tag {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .mini-tag.LEGITIMATE {
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-    }
-
-    .mini-tag.PHISHING {
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
-    }
+    .mini-tag { padding: 2px 8px; border-radius: 4px; font-family: var(--mono); font-size: 0.7rem; font-weight: 700; white-space: nowrap; }
+    .mini-tag.LEGITIMATE { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .mini-tag.PHISHING { background: rgba(239, 68, 68, 0.15); color: #f87171; }
 
     .hidden { display: none !important; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    @media (max-width: 600px) {
+      body { padding: 20px 12px 48px; }
+      .card { padding: 14px; }
+      .btn-check { width: 100%; }
     }
   </style>
 </head>
@@ -380,6 +284,14 @@
         />
         <button id="submitBtn" class="btn-check" type="submit">Kiểm tra</button>
       </form>
+
+      <div class="samples-bar" aria-label="Mẫu kiểm tra nhanh">
+        <span class="samples-label">Mẫu nhanh:</span>
+        <button type="button" class="sample-chip" onclick="runSample('https://www.google.com')">google.com</button>
+        <button type="button" class="sample-chip" onclick="runSample('paypaI.com')">paypaI.com</button>
+        <button type="button" class="sample-chip" onclick="runSample('cloudfl\u03b1re.com')">cloudflαre.com</button>
+        <button type="button" class="sample-chip" onclick="runSample('http://192.168.1.10/login.php')">192.168.1.10/login.php</button>
+      </div>
 
       <div id="resultBox" class="result hidden"></div>
     </section>
@@ -420,6 +332,12 @@
         .join("");
     }
 
+    function runSample(sampleUrl) {
+      const input = document.getElementById("urlField");
+      input.value = sampleUrl;
+      runCheck(sampleUrl, false);
+    }
+
     async function onSubmitUrl(event) {
       event.preventDefault();
       const query = document.getElementById("urlField").value.trim();
@@ -445,7 +363,7 @@
 
         if (!res.ok) {
           box.className = "result ERROR";
-          box.innerHTML = `<p class="advice">${escapeHtml(data.error || "Không thể xử lý yêu cầu.")}</p>`;
+          box.innerHTML = `<p class="advice" style="margin:0;">${escapeHtml(data.error || "Không thể xử lý yêu cầu.")}</p>`;
           box.classList.remove("hidden");
           return;
         }
@@ -454,7 +372,7 @@
         await loadHistory();
       } catch (_err) {
         box.className = "result ERROR";
-        box.innerHTML = "<p class='advice'>Không thể kết nối tới máy chủ kiểm tra.</p>";
+        box.innerHTML = "<p class='advice' style='margin:0;'>Không thể kết nối tới máy chủ kiểm tra.</p>";
         box.classList.remove("hidden");
       } finally {
         btn.disabled = false;
@@ -468,6 +386,9 @@
       const storageLabel = d.from_cache
         ? `Đã lưu · Tra cứu lần ${d.hit_count}`
         : `Phân tích mới`;
+
+      const phishPct = Math.max(0, Math.min(100, Number(d.phishing_pct ?? 0)));
+      const legitPct = Math.max(0, Math.min(100, Number(d.legit_pct ?? (100 - phishPct))));
 
       const isHashLookup = /^[a-fA-F0-9]{64}$/.test(rawQuery);
       const reanalyzeBtn = !isHashLookup
@@ -485,7 +406,7 @@
 
       const punyLabel = d.punycode_host && d.punycode_host.includes("xn--") ? "Punycode" : "ASCII gốc";
       const punycodeNote = hasSpoofedHost
-        ? `<span style="color:var(--muted); font-size:0.8rem;">${punyLabel}: <code>${escapeHtml(d.punycode_host)}</code></span>`
+        ? `<span style="color:var(--muted); font-size:0.78rem;">${punyLabel}: <code>${escapeHtml(d.punycode_host)}</code></span>`
         : "";
 
       box.className = `result ${verdict}`;
@@ -501,28 +422,29 @@
         <h2>${escapeHtml(d.title)}</h2>
         <p class="advice">${escapeHtml(d.advice)}</p>
 
-        <div style="display:flex; gap:12px; align-items:center; margin:0 0 14px; font-size:0.84rem; font-family:var(--mono);">
-          <span style="color:var(--danger); font-weight:700;">Phishing: ${Number(d.phishing_pct ?? 0).toFixed(1)}%</span>
-          <span style="color:var(--muted);">|</span>
-          <span style="color:var(--safe); font-weight:700;">Legitimate: ${Number(d.legit_pct ?? 0).toFixed(1)}%</span>
+        <div class="prob-row">
+          <span class="prob-phish">Phishing ${phishPct.toFixed(1)}%</span>
+          <div class="prob-track" aria-label="Tỷ lệ dự đoán Phishing và Legitimate">
+            <div class="prob-fill-phish" style="width:${phishPct.toFixed(1)}%;"></div>
+            <div class="prob-fill-legit" style="width:${legitPct.toFixed(1)}%;"></div>
+          </div>
+          <span class="prob-legit">Legit ${legitPct.toFixed(1)}%</span>
         </div>
 
         <div class="domain-spotlight">
           <div>
-            <span style="color:var(--muted); font-size:0.76rem; margin-right:6px;">Mục tiêu:</span>
+            <span style="color:var(--muted); font-size:0.75rem; margin-right:6px;">Mục tiêu:</span>
             <span>${d.unicode_host ? renderHighlightedHost(d.char_highlights, d.unicode_host) : escapeHtml(d.target_display)}</span>
           </div>
           ${punycodeNote}
         </div>
 
-        <div class="reasons-box">
-          <div class="reasons-title">Nhận định phân tích</div>
-          <ul class="reasons-list">${reasonsHtml}</ul>
-        </div>
+        <div class="reasons-title">Nhận định phân tích</div>
+        <ul class="reasons-list">${reasonsHtml}</ul>
 
         <div class="fingerprint-grid">
           <div class="fp-item" style="grid-column: 1 / -1;">
-            <span>Mã định danh bản ghi (SHA-256) <button type="button" class="btn-ghost" style="padding:2px 8px; margin-left:6px; font-size:0.7rem;" onclick="copyHash('${escapeHtml(d.sha256)}', this)">Copy</button></span>
+            <span>SHA-256 <button type="button" class="btn-ghost" style="padding:1px 7px; margin-left:6px; font-size:0.7rem;" onclick="copyHash('${escapeHtml(d.sha256)}', this)">Copy</button></span>
             <code>${escapeHtml(d.sha256)}</code>
           </div>
           <div class="fp-item">
@@ -596,7 +518,7 @@
               item.unicode_host &&
               item.punycode_host !== item.unicode_host.toLowerCase();
             const punySuffix = showPuny
-              ? ` <span style="color:var(--muted); font-size:0.76rem;">(${escapeHtml(item.punycode_host)})</span>`
+              ? ` <span style="color:var(--muted); font-size:0.75rem;">(${escapeHtml(item.punycode_host)})</span>`
               : "";
             return `
             <div class="history-row" onclick="lookupSavedHash('${escapeHtml(item.url_hash)}')" title="Bấm để mở lại báo cáo từ SHA-256">
