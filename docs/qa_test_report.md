@@ -1,7 +1,7 @@
 # Báo cáo Kiểm thử Toàn diện QA & Bảo mật — URL Security
 
 **Dự án:** Machine Learning in URL Detection  
-**Kiến trúc đang chạy:** Generic Unicode/IDNA Guard (`homograph_guard.py`, **0% hardcode brand/domain**) + Collision-Free SHA-256 SQLite WAL (`security_store.py`) + `Random Forest` (Data-Centric Retrained, ngưỡng `0.70`)  
+**Kiến trúc đang chạy:** Hybrid Guard (`homograph_guard.py`: Generic Unicode/IDNA UTS #39 + đối chiếu 41 thương hiệu `PROTECTED_BRANDS` chống ASCII-spoof, không dùng allowlist domain) + Collision-Free SHA-256 SQLite WAL (`security_store.py`) + `Random Forest` (Data-Centric Retrained, ngưỡng `0.70`)  
 **Tổng kết kiểm thử:** **50 / 50 Automated Cases PASS (100%)** (`42/42` URL, IDN, ASCII Brand-Impersonation & Red-Team Cases + `8/8` Security, Anti-Cache-Poisoning & CSP Header Cases)
 
 ---
