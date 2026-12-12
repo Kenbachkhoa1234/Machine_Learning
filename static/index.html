@@ -345,6 +345,47 @@
       await runCheck(query, false);
     }
 
+    const LOCAL_CACHE_KEY = "url_security_sha256_cache_v1";
+
+    function loadLocalMap() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (_e) {
+        return {};
+      }
+    }
+
+    function saveLocalRecord(d) {
+      if (!d || !d.sha256) return;
+      try {
+        const map = loadLocalMap();
+        const key = String(d.sha256).toLowerCase();
+        const prev = map[key];
+        const merged = { ...d };
+        if (prev && Number(prev.hit_count || 0) > Number(merged.hit_count || 0)) {
+          merged.hit_count = prev.hit_count;
+        }
+        map[key] = merged;
+        const entries = Object.entries(map).sort((a, b) =>
+          String((b[1] && b[1].last_seen) || "").localeCompare(String((a[1] && a[1].last_seen) || ""))
+        ).slice(0, 50);
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(Object.fromEntries(entries)));
+      } catch (_e) {}
+    }
+
+    function getLocalRecord(hash) {
+      const map = loadLocalMap();
+      const rec = map[String(hash || "").toLowerCase()];
+      if (!rec) return null;
+      rec.hit_count = Number(rec.hit_count || 1) + 1;
+      rec.from_cache = true;
+      map[String(hash || "").toLowerCase()] = rec;
+      try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(map)); } catch (_e) {}
+      return rec;
+    }
+
     async function runCheck(query, reanalyze) {
       const btn = document.getElementById("submitBtn");
       const box = document.getElementById("resultBox");
@@ -362,12 +403,21 @@
         const data = await res.json();
 
         if (!res.ok) {
+          if (res.status === 404 && /^[a-fA-F0-9]{64}$/.test(query)) {
+            const localRec = getLocalRecord(query);
+            if (localRec) {
+              renderResultCard(localRec, query);
+              await loadHistory();
+              return;
+            }
+          }
           box.className = "result ERROR";
           box.innerHTML = `<p class="advice" style="margin:0;">${escapeHtml(data.error || "Không thể xử lý yêu cầu.")}</p>`;
           box.classList.remove("hidden");
           return;
         }
 
+        saveLocalRecord(data);
         renderResultCard(data, query);
         await loadHistory();
       } catch (_err) {
@@ -502,10 +552,40 @@
 
     async function loadHistory() {
       try {
-        const res = await fetch("/api/history");
-        if (!res.ok) return;
-        const data = await res.json();
-        const items = data.items || [];
+        let serverItems = [];
+        try {
+          const res = await fetch("/api/history");
+          if (res.ok) {
+            const data = await res.json();
+            serverItems = data.items || [];
+          }
+        } catch (_e) {}
+
+        const mergedMap = new Map();
+        for (const [k, v] of Object.entries(loadLocalMap())) {
+          if (v && v.sha256) {
+            mergedMap.set(k.toLowerCase(), {
+              url_hash: v.sha256,
+              target_display: v.target_display,
+              unicode_host: v.unicode_host,
+              punycode_host: v.punycode_host,
+              verdict: v.verdict,
+              hit_count: v.hit_count || 1,
+              last_seen: v.last_seen || "",
+            });
+          }
+        }
+        for (const item of serverItems) {
+          const key = String(item.url_hash || "").toLowerCase();
+          const prev = mergedMap.get(key);
+          if (!prev || Number(item.hit_count || 0) >= Number(prev.hit_count || 0)) {
+            mergedMap.set(key, item);
+          }
+        }
+
+        const items = Array.from(mergedMap.values())
+          .sort((a, b) => String(b.last_seen || "").localeCompare(String(a.last_seen || "")))
+          .slice(0, 20);
         const container = document.getElementById("historyList");
         if (!items.length) {
           container.innerHTML = "<div style='color: var(--muted); font-size: 0.85rem;'>Chưa có bản ghi nào được lưu.</div>";
