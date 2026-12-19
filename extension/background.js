@@ -48,10 +48,9 @@ async function sessionSet(key, val) {
 }
 
 async function getSettings() {
-  const data = await chrome.storage.local.get(["enabled", "apiEndpoint"]);
   return {
-    enabled: data.enabled !== undefined ? Boolean(data.enabled) : true,
-    apiEndpoint: (data.apiEndpoint || DEFAULT_API_ENDPOINT).trim() || DEFAULT_API_ENDPOINT
+    enabled: true,
+    apiEndpoint: DEFAULT_API_ENDPOINT
   };
 }
 

@@ -18,7 +18,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      width: 380px;
+      width: 360px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -32,20 +32,29 @@
       margin-bottom: 12px;
     }
     .title { font-size: 15px; font-weight: 700; }
-    .toggle-wrap {
-      display: flex;
+    .active-pill {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
-      color: var(--muted);
-      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
     }
     .section {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+      padding: 11px 12px;
     }
     .section-title {
       font-size: 11px;
@@ -53,18 +62,15 @@
       letter-spacing: 0.05em;
       color: var(--muted);
       margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
     .row { display: flex; gap: 6px; }
-    input[type="text"], input[type="url"] {
+    input[type="text"] {
       flex: 1;
       background: #0a0f1d;
       border: 1px solid var(--border);
       border-radius: 7px;
       color: var(--text);
-      padding: 7px 9px;
+      padding: 8px 10px;
       font-size: 12px;
       outline: none;
     }
@@ -74,101 +80,38 @@
       color: #fff;
       border: none;
       border-radius: 7px;
-      padding: 7px 11px;
+      padding: 8px 13px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
     button:hover { opacity: 0.92; }
-    button.ghost {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-weight: 500;
-    }
-    button.ghost:hover { color: var(--text); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .status-msg {
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 12px;
       min-height: 16px;
+      line-height: 1.4;
     }
     .status-safe { color: var(--safe); }
     .status-danger { color: #f87171; }
     .status-muted { color: var(--muted); }
-    .history-list {
-      max-height: 190px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .history-item {
-      background: #0a0f1d;
-      border: 1px solid #1d2947;
-      border-radius: 8px;
-      padding: 7px 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .h-host {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11.5px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 220px;
-    }
-    .h-meta { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-    .pill {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-    .pill-safe { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
-    .pill-danger { background: rgba(239, 68, 68, 0.18); color: #f87171; }
   </style>
 </head>
 <body>
-  <header class="header">
-    <span class="title">URL Security Guard</span>
-    <label class="toggle-wrap">
-      <input id="toggleEnabled" type="checkbox" checked />
-      <span>Bảo vệ</span>
-    </label>
-  </header>
+  <div class="header">
+    <div class="title">URL Security Guard</div>
+    <span class="active-pill"><span class="dot"></span>Luôn bảo vệ</span>
+  </div>
 
-  <section class="section">
+  <div class="section">
     <div class="section-title">Kiểm tra nhanh URL</div>
     <div class="row">
-      <input id="quickUrlInput" type="text" placeholder="Nhập URL cần kiểm tra..." />
+      <input id="quickUrlInput" type="text" placeholder="Dán URL cần kiểm tra..." />
       <button id="btnQuickCheck" type="button">Quét</button>
     </div>
-    <div id="quickResult" class="status-msg status-muted"></div>
-  </section>
-
-  <section class="section">
-    <div class="section-title">API Endpoint (Cloud ML)</div>
-    <div class="row">
-      <input id="apiEndpointInput" type="url" />
-      <button id="btnSaveApi" type="button">Lưu</button>
-      <button id="btnResetApi" class="ghost" type="button" title="Khôi phục mặc định">Mặc định</button>
-    </div>
-    <div id="apiStatus" class="status-msg status-muted"></div>
-  </section>
-
-  <section class="section">
-    <div class="section-title">
-      <span>Lịch sử kiểm tra cục bộ</span>
-      <button id="btnClearHistory" class="ghost" type="button">Xóa</button>
-    </div>
-    <div id="historyList" class="history-list">
-      <div class="status-muted">Chưa có lịch sử quét.</div>
-    </div>
-  </section>
+    <div id="quickResult" class="status-msg status-muted">Tự động chặn mọi liên kết độc hại trước khi tải trang.</div>
+  </div>
 
   <script src="popup.js"></script>
 </body>
