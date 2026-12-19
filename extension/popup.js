@@ -1,43 +1,29 @@
 (function () {
   "use strict";
 
-  const quickUrlInput = document.getElementById("quickUrlInput");
-  const btnQuickCheck = document.getElementById("btnQuickCheck");
-  const quickResult = document.getElementById("quickResult");
+  const tabHost = document.getElementById("tabHost");
+  const tabPill = document.getElementById("tabPill");
+  const blockedCount = document.getElementById("blockedCount");
 
-  function runQuickCheck() {
-    const url = quickUrlInput.value.trim();
-    if (!url) return;
+  const STATE_BADGE = {
+    SAFE: { text: "AN TOÀN", cls: "pill-safe" },
+    BLOCKED: { text: "ĐÃ CHẶN", cls: "pill-danger" },
+    CHECKING: { text: "ĐANG QUÉT", cls: "pill-muted" },
+    INTERNAL: { text: "HỆ THỐNG", cls: "pill-muted" }
+  };
 
-    quickResult.className = "status-msg status-muted";
-    quickResult.textContent = "Đang kiểm tra...";
-    btnQuickCheck.disabled = true;
-
-    chrome.runtime.sendMessage({ type: "MANUAL_CHECK", url }, (res) => {
-      btnQuickCheck.disabled = false;
-      if (chrome.runtime.lastError || !res) {
-        quickResult.className = "status-msg status-danger";
-        quickResult.textContent = "Không thể kết nối tới bộ kiểm tra.";
-        return;
-      }
-
-      if (res.verdict === "PHISHING") {
-        const pct = res.phishing_pct !== null && res.phishing_pct !== undefined
-          ? ` (${res.phishing_pct}%)`
-          : "";
-        quickResult.className = "status-msg status-danger";
-        quickResult.textContent = `PHISHING${pct}: ${(res.reasons && res.reasons[0]) || "Phát hiện dấu hiệu giả mạo."}`;
-      } else {
-        quickResult.className = "status-msg status-safe";
-        quickResult.textContent = "AN TOÀN: Chưa phát hiện dấu hiệu giả mạo.";
-      }
-    });
-  }
-
-  btnQuickCheck.addEventListener("click", runQuickCheck);
-  quickUrlInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      runQuickCheck();
+  chrome.runtime.sendMessage({ type: "GET_POPUP_STATUS" }, (res) => {
+    if (chrome.runtime.lastError || !res) {
+      tabHost.textContent = "Không khả dụng";
+      tabPill.className = "pill pill-muted";
+      tabPill.textContent = "HỆ THỐNG";
+      return;
     }
+
+    tabHost.textContent = res.host || "Trang hệ thống";
+    const badge = STATE_BADGE[res.tabState] || STATE_BADGE.INTERNAL;
+    tabPill.className = `pill ${badge.cls}`;
+    tabPill.textContent = badge.text;
+    blockedCount.textContent = String(res.blockedCount ?? 0);
   });
 })();

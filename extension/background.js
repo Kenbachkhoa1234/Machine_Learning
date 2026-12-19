@@ -366,10 +366,34 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
 
-  if (msg.type === "MANUAL_CHECK") {
+  if (msg.type === "GET_POPUP_STATUS") {
     (async () => {
-      const res = await evaluateUrlFull(msg.url);
-      sendResponse(res);
+      const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      const rawUrl = (activeTab && activeTab.url) || "";
+      let host = "Trang hệ thống";
+      let tabState = "INTERNAL";
+
+      if (rawUrl.startsWith(chrome.runtime.getURL("warning.html"))) {
+        host = "Liên kết bị chặn";
+        tabState = "BLOCKED";
+      } else if (rawUrl.startsWith(chrome.runtime.getURL("checking.html"))) {
+        host = "Đang kiểm tra...";
+        tabState = "CHECKING";
+      } else if (!isIgnoredUrl(rawUrl)) {
+        try {
+          host = new URL(rawUrl).hostname || rawUrl;
+          tabState = "SAFE";
+        } catch (_e) {
+          host = rawUrl;
+          tabState = "INTERNAL";
+        }
+      }
+
+      const data = await chrome.storage.local.get(["scanHistory"]);
+      const list = Array.isArray(data.scanHistory) ? data.scanHistory : [];
+      const blockedCount = list.filter((item) => item && item.verdict === "PHISHING").length;
+
+      sendResponse({ host, tabState, blockedCount });
     })();
     return true;
   }
