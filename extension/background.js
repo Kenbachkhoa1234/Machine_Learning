@@ -8,9 +8,9 @@ importScripts("guard_local.js");
 
 const DEFAULT_API_ENDPOINT = "https://machine-learning-ashy-one.vercel.app/api/check";
 const MAX_HISTORY_ITEMS = 50;
-const VERIFIED_TTL_MS = 5 * 60 * 1000;
+const VERIFIED_TTL_MS = 24 * 60 * 60 * 1000;
 const BYPASS_TTL_MS = 30 * 1000;
-const API_TIMEOUT_MS = 6500;
+const API_TIMEOUT_MS = 4500;
 
 const IGNORED_PREFIXES = [
   "chrome://",
@@ -291,16 +291,19 @@ chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
 
   // Tier-1 synchronous check BEFORE any network byte loads from target
   const local = GuardLocal.analyzeUrlLocal(targetUrl);
-  if (local.homograph_risk === "HIGH") {
+  const sig = GuardLocal.hasSuspiciousSignals(targetUrl);
+
+  if (local.homograph_risk === "HIGH" || sig.blockLocally) {
+    const reasons = local.homograph_risk === "HIGH" ? local.reasons : [sig.reason];
     const payload = {
       targetUrl,
       verdict: "PHISHING",
       phishing_pct: 100.0,
-      title: local.title,
+      title: "Cảnh báo nguy hiểm (Phishing)",
       unicode_host: local.unicode_host,
       punycode_host: local.punycode_host,
       char_highlights: local.char_highlights,
-      reasons: local.reasons,
+      reasons,
       source: "Local Guard (Tầng 1)"
     };
     await appendHistory({
@@ -316,11 +319,23 @@ chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
     return;
   }
 
-  // Unknown target -> redirect immediately to checking.html so 0 bytes load from target while checking
-  const checkingUrl = chrome.runtime.getURL(
-    `checking.html?target=${encodeURIComponent(targetUrl)}&tabId=${encodeURIComponent(String(details.tabId))}`
-  );
-  chrome.tabs.update(details.tabId, { url: checkingUrl }).catch(() => {});
+  // Only pause at checking.html when URL has local suspicious signals; clean HTTPS sites load with 0 ms delay + async Cloud check
+  if (sig.needsPreGate) {
+    const checkingUrl = chrome.runtime.getURL(
+      `checking.html?target=${encodeURIComponent(targetUrl)}&tabId=${encodeURIComponent(String(details.tabId))}`
+    );
+    chrome.tabs.update(details.tabId, { url: checkingUrl }).catch(() => {});
+    return;
+  }
+
+  // Background Cloud ML check for clean-looking URLs (zero blocking delay)
+  evaluateUrlFull(targetUrl).then(async (res) => {
+    if (res && res.blocked) {
+      const checkId = await saveWarningPayload(res.payload);
+      const warningUrl = chrome.runtime.getURL(`warning.html?id=${encodeURIComponent(checkId)}`);
+      chrome.tabs.update(details.tabId, { url: warningUrl }).catch(() => {});
+    }
+  }).catch(() => {});
 });
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {

@@ -634,8 +634,46 @@
     };
   }
 
+  const SUSPICIOUS_KW_RE = /(?:login|signin|verify|verification|secure|account|banking|update|confirm|password|credential|wallet|suspend|alert|otp|auth)/i;
+
+  function hasSuspiciousSignals(url) {
+    try {
+      const parsed = new URL(url);
+      const scheme = (parsed.protocol || "").toLowerCase();
+      const host = (parsed.hostname || "").toLowerCase().replace(/^\[|\]$/g, "");
+      const pathQuery = (parsed.pathname || "") + (parsed.search || "");
+      const isIp = isIpLiteral(host);
+      const hasSuspKw = SUSPICIOUS_KW_RE.test(host) || SUSPICIOUS_KW_RE.test(pathQuery);
+      const subdomainCount = host && !isIp ? Math.max(0, host.split(".").length - 2) : 0;
+
+      // IP trực tiếp + HTTP hoặc từ khóa nhạy cảm -> chặn ngay tại máy (< 1 ms)
+      if (isIp && (scheme === "http:" || hasSuspKw)) {
+        return {
+          blockLocally: true,
+          needsPreGate: true,
+          reason: "Sử dụng trực tiếp địa chỉ IP kết hợp giao thức không mã hóa hoặc từ khóa đăng nhập nhạy cảm."
+        };
+      }
+
+      // Cần dừng ở checking.html (0 bytes loaded) nếu có tín hiệu nghi ngờ cấu trúc
+      const needsPreGate =
+        scheme !== "https:" ||
+        isIp ||
+        subdomainCount >= 3 ||
+        hasSuspKw ||
+        /%[0-9a-fA-F]{2}/.test(parsed.pathname || "") ||
+        Boolean(parsed.port) ||
+        url.length > 90;
+
+      return { blockLocally: false, needsPreGate, reason: null };
+    } catch (_e) {
+      return { blockLocally: false, needsPreGate: true, reason: null };
+    }
+  }
+
   global.GuardLocal = {
     analyzeUrlLocal,
+    hasSuspiciousSignals,
     punycodeHostToUnicode
   };
 })(typeof globalThis !== "undefined" ? globalThis : self);
