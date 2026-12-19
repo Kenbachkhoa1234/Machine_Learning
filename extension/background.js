@@ -381,6 +381,51 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
 
+  if (msg.type === "DOM_PHISHING_DETECTED") {
+    (async () => {
+      const tabId = sender.tab ? sender.tab.id : -1;
+      const targetUrl = (sender.tab && sender.tab.url) || msg.url || "";
+      if (tabId < 0 || !targetUrl || isIgnoredUrl(targetUrl)) {
+        sendResponse({ ok: false });
+        return;
+      }
+
+      // Respect explicit 1-time bypass if user already chose "Vẫn truy cập" for this tab
+      if (await consumeOneTimeBypass(tabId, targetUrl)) {
+        sendResponse({ ok: false, bypassed: true });
+        return;
+      }
+
+      const payload = {
+        targetUrl,
+        verdict: "PHISHING",
+        phishing_pct: 99.0,
+        title: "Cảnh báo giả mạo giao diện đăng nhập (DOM Guard)",
+        unicode_host: msg.host || targetUrl,
+        punycode_host: msg.host || targetUrl,
+        char_highlights: [],
+        reasons: Array.isArray(msg.reasons) && msg.reasons.length > 0
+          ? msg.reasons
+          : ["Phát hiện biểu mẫu thu thập mật khẩu/OTP bất thường trong nội dung trang."],
+        source: "DOM Guard (HTML/iframe)"
+      };
+
+      await appendHistory({
+        url: targetUrl,
+        host: msg.host || targetUrl,
+        verdict: "PHISHING",
+        source: "DOM Guard",
+        phishing_pct: 99.0
+      });
+
+      const checkId = await saveWarningPayload(payload);
+      const warningUrl = chrome.runtime.getURL(`warning.html?id=${encodeURIComponent(checkId)}`);
+      chrome.tabs.update(tabId, { url: warningUrl }).catch(() => {});
+      sendResponse({ ok: true });
+    })();
+    return true;
+  }
+
   if (msg.type === "GET_POPUP_STATUS") {
     (async () => {
       const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
