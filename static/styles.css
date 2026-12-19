@@ -1,0 +1,467 @@
+/* Giao diện Dark Mode cho ứng dụng kiểm tra URL Security */
+:root {
+  --bg: #0b0f17;
+  --surface: #111827;
+  --surface-2: #161f30;
+  --border: #243047;
+  --text: #e5ecf6;
+  --muted: #8b9bb4;
+  --accent: #3b82f6;
+  --safe: #10b981;
+  --danger: #ef4444;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 36px 16px 64px;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Phần tiêu đề trang */
+.header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #f8fafc;
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+
+/* Khung thẻ nội dung chính */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+/* Ô nhập URL và nút kiểm tra */
+.input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.url-box {
+  flex: 1 1 360px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.url-box:focus {
+  border-color: var(--accent);
+}
+
+.btn-check {
+  padding: 11px 20px;
+  border-radius: 7px;
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-check:hover {
+  background: #1d4ed8;
+}
+
+.btn-check:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  border-color: #475569;
+}
+
+.btn-copy {
+  padding: 1px 7px;
+  margin-left: 6px;
+  font-size: 0.7rem;
+}
+
+/* Thanh chọn mẫu URL nhanh */
+.samples-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.samples-label {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-right: 2px;
+}
+
+.sample-chip {
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #cbd5e1;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.sample-chip:hover {
+  border-color: #475569;
+  color: #fff;
+}
+
+/* Khối hiển thị kết quả phân tích */
+.result {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  background: var(--surface-2);
+}
+
+.result.LEGITIMATE {
+  border-left-color: var(--safe);
+}
+
+.result.PHISHING {
+  border-left-color: var(--danger);
+}
+
+.result.ERROR {
+  border-left-color: #f59e0b;
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.badge-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.LEGITIMATE .badge {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+
+.PHISHING .badge {
+  background: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+}
+
+.storage-pill {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.result h2 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.result .advice {
+  margin: 0 0 12px;
+  color: #cbd5e1;
+  font-size: 0.87rem;
+  line-height: 1.45;
+}
+
+.error-text {
+  margin: 0;
+}
+
+/* Thanh tỷ lệ % Phishing / Legitimate */
+.prob-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.prob-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg);
+  overflow: hidden;
+  display: flex;
+}
+
+.prob-fill-phish {
+  height: 100%;
+  background: var(--danger);
+}
+
+.prob-fill-legit {
+  height: 100%;
+  background: var(--safe);
+}
+
+.prob-phish {
+  color: #f87171;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.prob-legit {
+  color: #34d399;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Khung tên miền mục tiêu & gạch chân đỏ ký tự giả mạo */
+.domain-spotlight {
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  word-break: break-all;
+}
+
+.target-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-right: 6px;
+}
+
+.puny-note {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.flagged-char {
+  color: #fca5a5;
+  font-weight: 700;
+  border-bottom: 2px solid var(--danger);
+  padding-bottom: 1px;
+}
+
+/* Danh sách nhận định phân tích */
+.reasons-title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.reasons-list {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #dbe4f0;
+}
+
+.reasons-list li {
+  margin-bottom: 3px;
+}
+
+/* Thông tin dấu vân tay SHA-256 và thời gian */
+.fingerprint-grid {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+  font-size: 0.76rem;
+}
+
+.fp-full {
+  grid-column: 1 / -1;
+}
+
+.fp-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.71rem;
+  margin-bottom: 2px;
+}
+
+.fp-item code {
+  font-family: var(--mono);
+  color: var(--text);
+  word-break: break-all;
+}
+
+/* Khối lịch sử tra cứu SHA-256 */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.history-header h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.history-list {
+  display: grid;
+  gap: 6px;
+}
+
+.history-empty {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.history-row:hover {
+  border-color: var(--accent);
+}
+
+.history-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.history-target {
+  font-family: var(--mono);
+  font-size: 0.83rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-puny {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.history-hash {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.mini-tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mini-tag.LEGITIMATE {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+.mini-tag.PHISHING {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 12px 48px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .btn-check {
+    width: 100%;
+  }
+}

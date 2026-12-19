@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cảnh báo trang web nguy hiểm</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #16090c;
+      --card: #210e13;
+      --border: #5c1d28;
+      --danger: #ff4d4f;
+      --danger-soft: rgba(255, 77, 79, 0.16);
+      --text: #fce8ea;
+      --muted: #d4a3aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #381018 0%, var(--bg) 68%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--danger-soft);
+      color: #ff8587;
+      border: 1px solid rgba(255, 77, 79, 0.45);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff1f2;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .panel {
+      background: #14070a;
+      border: 1px solid #42141c;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .host-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 17px;
+      font-weight: 600;
+      word-break: break-all;
+      color: #ffffff;
+    }
+    .spoof-char {
+      color: #ff6b6b;
+      background: rgba(255, 77, 79, 0.22);
+      text-decoration: underline wavy #ff4d4f;
+      text-underline-offset: 4px;
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+    .puny-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #fda4af;
+      word-break: break-all;
+    }
+    .reasons {
+      list-style: disc;
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #ffe4e6;
+    }
+    .reasons li + li { margin-top: 6px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .btn-safe {
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-safe:hover { background: #dc2626; }
+    .btn-proceed {
+      background: transparent;
+      color: #fda4af;
+      border: 1px solid #6b2430;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-proceed:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span id="sourceBadge" class="badge">ĐÃ CHẶN TRƯỚC KHI TẢI TRANG</span>
+    <h1 id="warningTitle">Cảnh báo nguy hiểm (Phishing)</h1>
+    <p class="subtitle">
+      Hệ thống bảo vệ đã chặn kết nối trước khi dữ liệu từ trang đích được tải về. Không nhập mật khẩu, mã OTP hoặc thông tin cá nhân nếu bạn không chắc chắn.
+    </p>
+
+    <div class="panel">
+      <div class="label">Tên miền hiển thị (ký tự nghi vấn gạch chân đỏ)</div>
+      <div id="unicodeHost" class="host-display">—</div>
+    </div>
+
+    <div class="panel">
+      <div class="label">Tên miền Punycode / Thực tế</div>
+      <div id="punycodeHost" class="puny-display">—</div>
+    </div>
+
+    <div class="panel">
+      <div class="label">Lý do phát hiện</div>
+      <ul id="reasonsList" class="reasons"></ul>
+    </div>
+
+    <div class="actions">
+      <button id="btnSafeBack" class="btn-safe" type="button">Quay lại an toàn</button>
+      <button id="btnProceedOnce" class="btn-proceed" type="button">Vẫn truy cập (chỉ lần này)</button>
+    </div>
+  </main>
+  <script src="warning.js"></script>
+</body>
+</html>

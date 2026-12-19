@@ -791,6 +791,24 @@
       "name": "Đầy đủ HTTP Security Headers (CSP, X-Frame-Options: DENY, X-Content-Type-Options: nosniff)",
       "passed": true,
       "detail": "XFO=DENY, XCTO=nosniff"
+    },
+    {
+      "id": "TC-S09",
+      "name": "Hỗ trợ CORS preflight cho Extension (chrome-extension://, moz-extension://, edge://) và chặn origin lạ",
+      "passed": true,
+      "detail": "chrome=200, evil_acao=None"
+    },
+    {
+      "id": "TC-S10",
+      "name": "threat_enrichment: SSRF guard, eTLD+1 đa cấp, RDAP khi TLS lỗi & negative cache TTL 60s",
+      "passed": true,
+      "detail": "vn=vietcombank.com.vn, uk=voicefmradio.co.uk, ssrf_blocked=True, new_no_tls=True, neg_ttl=True"
+    },
+    {
+      "id": "TC-S11",
+      "name": "Không gọi trùng TLS probe cho URL thiếu scheme và cập nhật scheme https:// trong target_display",
+      "passed": true,
+      "detail": "calls=1, target_display=https://www.example-schemeless-test.com"
     }
   ]
 }

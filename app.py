@@ -8,6 +8,7 @@ import joblib
 import numpy as np
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
@@ -21,6 +22,7 @@ from security_store import (
     is_sha256_query,
     mask_url_for_storage,
 )
+from threat_enrichment import inspect_domain_context
 from url_features import extract_url_features
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -115,6 +117,13 @@ rate_limiter = check_limiter
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=r"^(chrome-extension|moz-extension|edge)://.*$",
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
+)
+
 
 @app.middleware("http")
 async def _security_headers_middleware(request: Request, call_next):
@@ -160,13 +169,17 @@ class CheckRequest(BaseModel):
         return s
 
 
-def _build_safe_reasons(verdict: str, homograph: dict, features: dict) -> list[str]:
+def _build_safe_reasons(verdict: str, homograph: dict, features: dict, domain_ctx: dict | None = None) -> list[str]:
     """Generate clear, user-friendly reasons WITHOUT exposing model architecture, weights, or thresholds."""
     if verdict == "LEGITIMATE":
-        return [
+        reasons = [
             "Tên miền sử dụng bảng ký tự chuẩn, không phát hiện dấu hiệu giả mạo IDN / Punycode hay Typosquatting.",
             "Cấu trúc định danh và giao thức mã hóa HTTPS hợp lệ.",
         ]
+        if domain_ctx and domain_ctx.get("is_established") and domain_ctx.get("domain_age_days") is not None:
+            years = round(domain_ctx["domain_age_days"] / 365.0, 1)
+            reasons.append(f"Xác minh ngữ cảnh: tên miền hoạt động lâu năm (~{years} năm) với chứng chỉ TLS hợp lệ.")
+        return reasons
 
     reasons: list[str] = []
 
@@ -231,6 +244,9 @@ def _build_safe_reasons(verdict: str, homograph: dict, features: dict) -> list[s
     if features.get("suspicious_word_count", 0) > 0:
         reasons.append("Đường dẫn chứa từ khóa nhạy cảm thường xuất hiện ở trang giả mạo đăng nhập / xác thực tài khoản.")
 
+    if domain_ctx and domain_ctx.get("is_newly_registered"):
+        reasons.append(f"Tên miền mới đăng ký gần đây ({domain_ctx['domain_age_days']} ngày), tiềm ẩn rủi ro trang giả mạo mới lập.")
+
     if not reasons:
         reasons.append("Hình thái cấu trúc và độ phức tạp của đường dẫn mang đặc trưng của liên kết lừa đảo (Phishing).")
 
@@ -269,6 +285,55 @@ def _format_client_payload(record: dict, from_cache: bool) -> dict:
     }
 
 
+def _apply_context_enrichment(
+    raw_input: str,
+    homograph: dict,
+    ml_prob: float,
+    features: dict,
+) -> tuple[float, dict, dict | None]:
+    """Refine borderline/lexical-FP verdicts using live TLS + RDAP domain age without weakening Tầng 1."""
+    if homograph["homograph_risk"] == "HIGH":
+        return ml_prob, features, None
+
+    puny_host = homograph.get("punycode_hostname", "")
+    root_domain = homograph.get("root_domain", "")
+    if not puny_host or puny_host == "(none)":
+        return ml_prob, features, None
+
+    domain_ctx: dict | None = None
+
+    # 1. If user omitted scheme (e.g. 'www.microsoft.com') and host serves valid TLS, re-score with https://
+    if "://" not in raw_input and ":" not in raw_input.split("/")[0] and ml_prob >= DEFAULT_THRESHOLD:
+        domain_ctx = inspect_domain_context(puny_host, root_domain)
+        if domain_ctx.get("tls_valid"):
+            homograph["scheme"] = "https"
+            https_url = f"https://{homograph['normalized_url_for_ml'].lstrip('/')}"
+            ml_prob, features = engine.analyze(https_url)
+
+    # 2. Check RDAP + TLS for lexical-only flags (no IP, no //, no dangerous scheme, no userinfo, no keywords)
+    has_hard_lexical_flag = (
+        bool(features.get("has_ip"))
+        or bool(features.get("has_double_slash_path"))
+        or bool(homograph.get("dangerous_scheme"))
+        or bool(homograph.get("has_userinfo"))
+        or bool(homograph.get("has_open_redirect"))
+        or int(features.get("suspicious_word_count", 0)) > 0
+    )
+
+    if ml_prob >= DEFAULT_THRESHOLD and not has_hard_lexical_flag:
+        if domain_ctx is None:
+            domain_ctx = inspect_domain_context(puny_host, root_domain)
+        if domain_ctx.get("is_established"):
+            ml_prob = min(ml_prob, 0.22)
+    elif 0.35 <= ml_prob < DEFAULT_THRESHOLD:
+        if domain_ctx is None:
+            domain_ctx = inspect_domain_context(puny_host, root_domain)
+        if domain_ctx.get("is_newly_registered"):
+            ml_prob = max(ml_prob, DEFAULT_THRESHOLD)
+
+    return ml_prob, features, domain_ctx
+
+
 def _fuse_decision(homograph: dict, ml_prob: float) -> bool:
     """Return True if PHISHING, False if LEGITIMATE."""
     if homograph["homograph_risk"] == "HIGH":
@@ -296,10 +361,11 @@ def _evaluate_and_store(raw_input: str, reanalyze: bool = False) -> tuple[dict, 
             return cached, True, {"ml_prob": cached["internal_ml_prob"], "homograph_risk": cached["internal_homograph"]}
 
     ml_prob, features = engine.analyze(homograph["normalized_url_for_ml"])
+    ml_prob, features, domain_ctx = _apply_context_enrichment(text, homograph, ml_prob, features)
     is_phishing = _fuse_decision(homograph, ml_prob)
     verdict = "PHISHING" if is_phishing else "LEGITIMATE"
 
-    reasons = _build_safe_reasons(verdict, homograph, features)
+    reasons = _build_safe_reasons(verdict, homograph, features, domain_ctx=domain_ctx)
     char_highlights = [
         {"char": c["char"], "flagged": bool(c["flagged"])}
         for c in homograph["char_xray"]

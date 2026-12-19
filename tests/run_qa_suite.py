@@ -214,6 +214,139 @@ def run_all():
         "detail": f"XFO={hdrs.get('x-frame-options')}, XCTO={hdrs.get('x-content-type-options')}",
     })
 
+    # TC-S09: CORS preflight for browser extensions (chrome-extension://, moz-extension://, edge://)
+    ext_origin = "chrome-extension://abcdefghijklmnopabcdefghijklmnop"
+    cors_preflight = client.options(
+        "/api/check",
+        headers={
+            "Origin": ext_origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "Content-Type",
+        },
+    )
+    cors_moz = client.options(
+        "/api/check",
+        headers={"Origin": "moz-extension://12345678-1234-1234-1234-1234567890ab", "Access-Control-Request-Method": "POST"},
+    )
+    cors_edge = client.options(
+        "/api/check",
+        headers={"Origin": "edge://extensions", "Access-Control-Request-Method": "POST"},
+    )
+    cors_evil = client.options(
+        "/api/check",
+        headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "POST"},
+    )
+    cors_ok = (
+        cors_preflight.status_code == 200
+        and cors_preflight.headers.get("access-control-allow-origin") == ext_origin
+        and "POST" in cors_preflight.headers.get("access-control-allow-methods", "")
+        and cors_moz.status_code == 200
+        and cors_moz.headers.get("access-control-allow-origin") == "moz-extension://12345678-1234-1234-1234-1234567890ab"
+        and cors_edge.status_code == 200
+        and cors_edge.headers.get("access-control-allow-origin") == "edge://extensions"
+        and "access-control-allow-origin" not in cors_evil.headers
+    )
+    report["security_cases"].append({
+        "id": "TC-S09",
+        "name": "Hỗ trợ CORS preflight cho Extension (chrome-extension://, moz-extension://, edge://) và chặn origin lạ",
+        "passed": cors_ok,
+        "detail": f"chrome={cors_preflight.status_code}, evil_acao={cors_evil.headers.get('access-control-allow-origin')}",
+    })
+
+    # TC-S10: threat_enrichment SSRF guard, multi-part public suffix eTLD+1, RDAP on invalid TLS, short negative TTL
+    import socket
+    import threat_enrichment as te
+
+    etld_vn = te._extract_etld_plus_1_for_rdap("www.vietcombank.com.vn", "com.vn")
+    etld_uk = te._extract_etld_plus_1_for_rdap("www.voicefmradio.co.uk", "co.uk")
+    etld_org_vn = te._extract_etld_plus_1_for_rdap("portal.example.org.vn", "org.vn")
+
+    orig_getaddrinfo = socket.getaddrinfo
+    orig_probe = te.probe_tls_certificate
+    orig_rdap = te.fetch_rdap_domain_age_days
+    orig_disable = te.os.environ.get("DISABLE_NETWORK_ENRICHMENT")
+    try:
+        if "DISABLE_NETWORK_ENRICHMENT" in te.os.environ:
+            del te.os.environ["DISABLE_NETWORK_ENRICHMENT"]
+
+        def _fake_private_addrinfo(host, port, *args, **kwargs):
+            return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 443))]
+
+        socket.getaddrinfo = _fake_private_addrinfo
+        ssrf_blocked = te.probe_tls_certificate("internal.local") == (False, None)
+        socket.getaddrinfo = orig_getaddrinfo
+
+        te._context_cache.clear()
+        te.probe_tls_certificate = lambda host, timeout=4.0: (False, None)
+        te.fetch_rdap_domain_age_days = lambda etld, timeout=4.0: 5
+        ctx_new_no_tls = te.inspect_domain_context("fresh-phish-no-tls.example", "example")
+
+        te._context_cache.clear()
+        te.fetch_rdap_domain_age_days = lambda etld, timeout=4.0: None
+        ctx_fail = te.inspect_domain_context("fail-cache-ttl.example", "example")
+        neg_ttl_ok = False
+        if "fail-cache-ttl.example|fail-cache-ttl.example" in te._context_cache:
+            exp_at, _ = te._context_cache["fail-cache-ttl.example|fail-cache-ttl.example"]
+            import time as _t
+            neg_ttl_ok = 0 < (exp_at - _t.monotonic()) <= te._NEGATIVE_CACHE_TTL_SECONDS + 1
+
+        enrichment_ok = (
+            etld_vn == "vietcombank.com.vn"
+            and etld_uk == "voicefmradio.co.uk"
+            and etld_org_vn == "example.org.vn"
+            and ssrf_blocked
+            and ctx_new_no_tls["tls_valid"] is False
+            and ctx_new_no_tls["domain_age_days"] == 5
+            and ctx_new_no_tls["is_newly_registered"] is True
+            and ctx_fail["is_established"] is False
+            and neg_ttl_ok
+        )
+    finally:
+        socket.getaddrinfo = orig_getaddrinfo
+        te.probe_tls_certificate = orig_probe
+        te.fetch_rdap_domain_age_days = orig_rdap
+        if orig_disable is not None:
+            te.os.environ["DISABLE_NETWORK_ENRICHMENT"] = orig_disable
+        te._context_cache.clear()
+
+    report["security_cases"].append({
+        "id": "TC-S10",
+        "name": "threat_enrichment: SSRF guard, eTLD+1 đa cấp, RDAP khi TLS lỗi & negative cache TTL 60s",
+        "passed": enrichment_ok,
+        "detail": f"vn={etld_vn}, uk={etld_uk}, ssrf_blocked={ssrf_blocked}, new_no_tls={ctx_new_no_tls.get('is_newly_registered')}, neg_ttl={neg_ttl_ok}",
+    })
+
+    # TC-S11: Single inspect_domain_context call (no double TLS probe) & schemeless https:// scheme update
+    orig_app_inspect = app_module.inspect_domain_context
+    call_count = {"n": 0}
+    try:
+        def _counting_inspect(puny_host, root_domain):
+            call_count["n"] += 1
+            return {
+                "tls_valid": True,
+                "tls_age_days": 120,
+                "domain_age_days": 1000,
+                "is_established": True,
+                "is_newly_registered": False,
+            }
+
+        app_module.inspect_domain_context = _counting_inspect
+        app_module.check_limiter._hits.clear()
+        res_schemeless = client.post("/api/check", json={"url": "www.example-schemeless-test.com", "reanalyze": True}).json()
+        single_probe_ok = (
+            call_count["n"] == 1
+            and res_schemeless.get("target_display", "").startswith("https://")
+        )
+    finally:
+        app_module.inspect_domain_context = orig_app_inspect
+
+    report["security_cases"].append({
+        "id": "TC-S11",
+        "name": "Không gọi trùng TLS probe cho URL thiếu scheme và cập nhật scheme https:// trong target_display",
+        "passed": single_probe_ok,
+        "detail": f"calls={call_count['n']}, target_display={res_schemeless.get('target_display')}",
+    })
+
     out_json = ROOT_DIR / "tests" / "qa_results.json"
     out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "URL Security Guard — Anti-Phishing & Homograph Shield",
+  "version": "1.0.0",
+  "description": "Pre-navigation anti-phishing shield with local IDN/Punycode/mixed-script homograph guard and cloud ML verification.",
+  "permissions": [
+    "webNavigation",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "URL Security Guard"
+  }
+}

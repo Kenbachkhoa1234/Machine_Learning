@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đang kiểm tra an toàn liên kết...</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --card: #131b31;
+      --border: #253256;
+      --text: #e6ecf8;
+      --muted: #93a4c7;
+      --accent: #3b82f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172342 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(59, 130, 246, 0.25);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h1 { font-size: 18px; font-weight: 600; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .url-box {
+      background: #0d1426;
+      border: 1px solid #1e2a4a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      word-break: break-all;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+    .status {
+      font-size: 13px;
+      color: #93c5fd;
+      margin-bottom: 20px;
+    }
+    .actions { display: flex; justify-content: flex-end; }
+    button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { background: rgba(255, 255, 255, 0.06); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="header">
+      <div class="spinner" aria-hidden="true"></div>
+      <div>
+        <h1>Đang kiểm tra an toàn liên kết...</h1>
+        <p class="sub">Chưa tải dữ liệu từ trang đích (0 bytes loaded)</p>
+      </div>
+    </div>
+    <div id="targetUrlBox" class="url-box">...</div>
+    <p id="statusText" class="status">Đang phân tích cấu trúc URL &amp; mô hình Cloud ML...</p>
+    <div class="actions">
+      <button id="btnCancel" type="button">Hủy &amp; Quay lại</button>
+    </div>
+  </main>
+  <script src="checking.js"></script>
+</body>
+</html>
