@@ -28,6 +28,7 @@ from url_features import extract_url_features
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 MODEL_PATH = BASE_DIR / "phishing_url_model.pkl"
+EXTENSION_ZIP_PATH = BASE_DIR / "extension.zip"
 CACHE_DB_PATH = Path("/tmp/threat_cache.db") if os.environ.get("VERCEL") else BASE_DIR / "threat_cache.db"
 
 DEFAULT_THRESHOLD = 0.70
@@ -396,6 +397,17 @@ def _evaluate_and_store(raw_input: str, reanalyze: bool = False) -> tuple[dict, 
 @app.get("/")
 def serve_home():
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/download/extension.zip")
+def download_extension():
+    if not EXTENSION_ZIP_PATH.exists():
+        return JSONResponse(status_code=404, content={"error": "Gói extension hiện chưa sẵn sàng."})
+    return FileResponse(
+        EXTENSION_ZIP_PATH,
+        media_type="application/zip",
+        filename="url-security-extension.zip",
+    )
 
 
 def _client_ip(request: Request) -> str:
